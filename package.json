@@ -24,13 +24,13 @@
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",
-    "eslint": "^10",
+    "eslint": "^9.39.5",
     "eslint-config-next": "16.5.3",
     "tailwindcss": "4.3.3",
     "typescript": "^5"
   },
-  "description": "KD Sure \u2014 immersive skyline map, Fit Finder, ROI studio and 3D tower experience for Noida and Greater Noida West.",
+  "description": "KD Sure — immersive skyline map, Fit Finder, ROI studio and 3D tower experience for Noida and Greater Noida West.",
   "engines": {
-    "node": ">=22"
+    "node": "22.x"
   }
 }
