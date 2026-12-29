@@ -1,0 +1,429 @@
+@import "tailwindcss";
+
+:root {
+  --ink: #0a2439;
+  --ink-soft: #173b56;
+  --azure: #0a9bea;
+  --azure-deep: #0874bd;
+  --sky-soft: #dff4ff;
+  --mist: #f1f9fe;
+  --cloud: #ffffff;
+  --sun: #ffc56b;
+  --line: rgba(10, 36, 57, 0.12);
+  --muted: #506b80;
+}
+
+@theme inline {
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-azure: var(--azure);
+  --color-azure-deep: var(--azure-deep);
+  --color-skysoft: var(--sky-soft);
+  --color-mist: var(--mist);
+  --color-cloud: var(--cloud);
+  --color-sun: var(--sun);
+  --color-line: var(--line);
+  --color-muted: var(--muted);
+  --font-sans: var(--font-manrope);
+  --font-display: var(--font-sora);
+  --font-mono: var(--font-jetbrains);
+}
+
+* {
+  border-color: var(--line);
+}
+
+html {
+  scroll-behavior: smooth;
+  background: #eaf7ff;
+}
+
+body {
+  background: #f6fbff;
+  color: var(--ink);
+  font-family: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-display), var(--font-sans), sans-serif;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+
+::selection {
+  background: var(--azure);
+  color: white;
+}
+
+button,
+a,
+input,
+select,
+textarea {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button:not(:disabled),
+[role="button"] {
+  cursor: pointer;
+}
+
+@layer components {
+
+/* Layout utilities */
+.shell {
+  width: 100%;
+  max-width: 86rem;
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+}
+@media (min-width: 768px) {
+  .shell {
+    padding-inline: 2.5rem;
+  }
+}
+
+.label-mono {
+  font-family: var(--font-mono), monospace;
+  font-size: 0.6875rem;
+  line-height: 1.4;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.display-xl {
+  font-size: clamp(2.9rem, 7.2vw, 6.9rem);
+  line-height: 0.95;
+  letter-spacing: -0.055em;
+  font-weight: 700;
+}
+
+.display-lg {
+  font-size: clamp(2.1rem, 4.5vw, 4.2rem);
+  line-height: 1.03;
+  letter-spacing: -0.045em;
+  font-weight: 700;
+}
+
+.display-md {
+  font-size: clamp(1.65rem, 2.9vw, 2.65rem);
+  line-height: 1.08;
+  letter-spacing: -0.035em;
+  font-weight: 700;
+}
+
+/* Surfaces */
+.glass {
+  background: rgba(255, 255, 255, 0.76);
+  border: 1px solid rgba(255, 255, 255, 0.72);
+  box-shadow: 0 24px 70px -34px rgba(10, 65, 100, 0.3);
+  backdrop-filter: blur(18px) saturate(1.2);
+  -webkit-backdrop-filter: blur(18px) saturate(1.2);
+}
+
+.glass-dark {
+  background: rgba(10, 36, 57, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  color: white;
+  backdrop-filter: blur(18px) saturate(1.15);
+  -webkit-backdrop-filter: blur(18px) saturate(1.15);
+}
+
+.sky-grid {
+  background-image:
+    linear-gradient(to right, rgba(10, 36, 57, 0.055) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(10, 36, 57, 0.055) 1px, transparent 1px);
+  background-size: 46px 46px;
+}
+
+.sky-horizon {
+  background:
+    radial-gradient(ellipse 60% 48% at 74% 12%, rgba(255, 214, 146, 0.78), transparent 64%),
+    radial-gradient(ellipse 80% 70% at 22% 8%, #eaf9ff 0%, transparent 60%),
+    linear-gradient(180deg, #a9defa 0%, #d8f2ff 42%, #f4fbff 100%);
+}
+
+/* Buttons and links */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  min-height: 3rem;
+  padding: 0.8rem 1.25rem;
+  font-size: 0.875rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  line-height: 1;
+  transition:
+    transform 200ms ease,
+    background-color 200ms ease,
+    color 200ms ease,
+    border-color 200ms ease,
+    box-shadow 200ms ease;
+}
+.btn:hover {
+  transform: translateY(-2px);
+}
+.btn:focus-visible,
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--azure);
+  outline-offset: 3px;
+}
+.btn-primary {
+  background: var(--ink);
+  color: white;
+  border: 1px solid var(--ink);
+  box-shadow: 0 14px 32px -18px rgba(10, 36, 57, 0.75);
+}
+.btn-primary:hover {
+  background: #123a59;
+}
+.btn-azure {
+  background: var(--azure);
+  color: white;
+  border: 1px solid var(--azure);
+  box-shadow: 0 14px 32px -16px rgba(10, 155, 234, 0.8);
+}
+.btn-azure:hover {
+  background: var(--azure-deep);
+}
+.btn-outline {
+  border: 1px solid rgba(10, 36, 57, 0.24);
+  color: var(--ink);
+  background: rgba(255, 255, 255, 0.55);
+}
+.btn-outline:hover {
+  background: white;
+  border-color: var(--ink);
+}
+.btn-light {
+  background: white;
+  color: var(--ink);
+  border: 1px solid white;
+}
+.btn-light:hover {
+  background: #e9f7ff;
+}
+.btn-outline-light {
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  color: white;
+  background: rgba(255, 255, 255, 0.06);
+}
+.btn-outline-light:hover {
+  background: rgba(255, 255, 255, 0.16);
+}
+
+.link-underline {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-weight: 700;
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-color: rgba(10, 36, 57, 0.28);
+  text-underline-offset: 5px;
+  transition:
+    color 180ms ease,
+    text-decoration-color 180ms ease;
+}
+.link-underline:hover {
+  color: var(--azure-deep);
+  text-decoration-color: var(--azure);
+}
+
+/* Scroll reveal */
+.reveal {
+  opacity: 0;
+  transform: translateY(22px);
+  transition:
+    opacity 700ms cubic-bezier(0.2, 0.7, 0.2, 1),
+    transform 700ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* Hero entrance */
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.hero-rise {
+  animation: rise 850ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+@keyframes drift {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-7px);
+  }
+}
+.float-slow {
+  animation: drift 6s ease-in-out infinite;
+}
+
+/* MapLibre */
+.maplibregl-map {
+  font-family: var(--font-sans), sans-serif;
+}
+.maplibregl-ctrl-attrib {
+  font-size: 10px;
+  border-radius: 0 !important;
+  background: rgba(255, 255, 255, 0.75) !important;
+  color: #36546b;
+}
+.maplibregl-ctrl-attrib a {
+  color: #36546b;
+}
+.kd-map-pin {
+  width: 30px;
+  height: 38px;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  position: relative;
+  display: block;
+  transition: transform 180ms ease;
+}
+.kd-map-pin:hover {
+  transform: translateY(-3px) scale(1.06);
+  z-index: 5;
+}
+.kd-map-pin::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: 28px;
+  height: 28px;
+  margin-left: -14px;
+  border-radius: 50% 50% 50% 4px;
+  transform: rotate(-45deg);
+  background: white;
+  border: 2px solid var(--ink);
+  box-shadow: 0 8px 18px -8px rgba(10, 36, 57, 0.55);
+}
+.kd-map-pin span {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 5px;
+  text-align: center;
+  font-family: var(--font-mono), monospace;
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--ink);
+  z-index: 2;
+}
+.kd-map-pin.is-active::before {
+  background: var(--azure);
+  border-color: white;
+  box-shadow:
+    0 0 0 5px rgba(10, 155, 234, 0.22),
+    0 10px 24px -8px rgba(10, 36, 57, 0.6);
+}
+.kd-map-pin.is-active span {
+  color: white;
+}
+.kd-map-pin.is-sector::before {
+  background: var(--ink);
+  border-color: white;
+}
+.kd-map-pin.is-sector span {
+  color: white;
+  font-size: 9px;
+  letter-spacing: 0.02em;
+  top: 6px;
+}
+.kd-map-pin.is-sector:hover::before {
+  background: var(--azure-deep);
+}
+.kd-map-pin .pin-count {
+  position: absolute;
+  top: -7px;
+  right: -9px;
+  z-index: 3;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 4px;
+  border-radius: 999px;
+  background: var(--azure);
+  color: white;
+  font-family: var(--font-mono), monospace;
+  font-size: 9px;
+  font-style: normal;
+  font-weight: 600;
+  line-height: 18px;
+  text-align: center;
+  box-shadow: 0 3px 8px rgba(10, 36, 57, 0.25);
+}
+
+/* Range inputs */
+input[type="range"] {
+  accent-color: var(--azure);
+}
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+  appearance: none;
+  margin: 0;
+}
+
+/* Details / FAQ */
+details > summary {
+  list-style: none;
+  cursor: pointer;
+}
+details > summary::-webkit-details-marker {
+  display: none;
+}
+details[open] .faq-plus {
+  transform: rotate(45deg);
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .hero-rise,
+  .float-slow {
+    animation: none;
+  }
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .btn:hover {
+    transform: none;
+  }
+}
+
+} /* end components layer */
