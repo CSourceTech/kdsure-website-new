@@ -3,20 +3,26 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import {
+  ArrowDown,
   ArrowLeft,
   ArrowUpRight,
+  BedDouble,
   Calculator,
-  Check,
+  CalendarClock,
   Download,
+  IndianRupee,
   MapPin,
   MessageCircle,
   Phone,
+  Play,
+  Ruler,
   Sparkles,
 } from "lucide-react";
-import { ProjectCard } from "@/components/project-card";
-import { Reveal } from "@/components/reveal";
-import { TowerExperienceLoader } from "@/components/three/tower-experience-loader";
+import { ThemeHeader } from "@/components/immersive/theme-header";
+import { CloudTower } from "@/components/immersive/cloud-tower";
+import { TowerShowroom } from "@/components/immersive/tower-showroom";
 import { getProject, projects } from "@/data/projects";
+import { getShowcaseFloors, projectCopy } from "@/data/showcase";
 import { mailHref, projectEnquiryMessage, telHref, whatsappHref } from "@/lib/contact";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -33,7 +39,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const project = getProject(slug);
   if (!project) return { title: "Project not found" };
   const title = `${project.name} — ${project.sector}, Greater Noida West`;
-  const description = `${project.name}: ${project.publishedConfig}, ${project.publishedArea}, ${project.publishedPrice}, possession ${project.publishedPossession}. Explore the project snapshot, brochure and 3D tower demo on KD Sure.`;
+  const description = `${project.name}: ${project.publishedConfig}, ${project.publishedArea}, ${project.publishedPrice}, possession ${project.publishedPossession}. Explore the project snapshot, brochure and interactive residence tour on KD Sure.`;
   return {
     title,
     description,
@@ -61,285 +67,478 @@ export default async function ProjectPage({ params }: Props) {
   ].slice(0, 3);
 
   const enquiryMessage = projectEnquiryMessage(project.name, `${project.sector} · ${project.publishedConfig}`);
-  const gallery = project.images.slice(1, 5);
+  const copy = projectCopy(project);
+  const floors = getShowcaseFloors(project);
+  const gallery = project.images;
 
   return (
-    <>
-      {/* Hero */}
-      <section className="relative isolate overflow-hidden bg-ink pt-28 text-white md:pt-32">
-        <Image
-          src={project.images[0]}
-          alt={`${project.name} visual`}
-          fill
-          priority
-          sizes="100vw"
-          className="object-cover opacity-65"
+    <div className="font-jost theme-page bg-[#efebe3] text-ink">
+      {/* Cloud-top hero */}
+      <section className="cloudscape relative isolate overflow-hidden text-white">
+        <ThemeHeader
+          tone="dark"
+          overlay
+          ctaLabel="Book a viewing"
+          ctaHref={whatsappHref(enquiryMessage)}
         />
-        <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(10,36,57,0.5)_0%,rgba(10,36,57,0.72)_55%,rgba(10,36,57,0.97)_100%)]" />
-        <div className="shell relative pb-10 pt-12 md:pb-14 md:pt-24">
-          <nav className="flex flex-wrap items-center gap-2 font-mono text-[0.62rem] uppercase tracking-[0.1em] text-white/55" aria-label="Breadcrumb">
-            <Link href="/projects" className="inline-flex items-center gap-1.5 transition-colors hover:text-white">
-              <ArrowLeft className="size-3.5" aria-hidden="true" /> All homes
-            </Link>
-            <span>/</span>
-            <span className="text-white/80">{project.sector}</span>
-          </nav>
-          <div className="mt-8 flex flex-wrap gap-2">
-            <span className="bg-white px-2.5 py-1.5 font-mono text-[0.6rem] uppercase tracking-[0.11em] text-ink">
-              {project.publishedPossession}
-            </span>
-            <span className="border border-white/25 bg-white/8 px-2.5 py-1.5 font-mono text-[0.6rem] uppercase tracking-[0.11em] text-white/85 backdrop-blur">
-              {project.sector}
-            </span>
-            {project.featuredOrder < 99 ? (
-              <span className="border border-sky-300/40 bg-sky-400/15 px-2.5 py-1.5 font-mono text-[0.6rem] uppercase tracking-[0.11em] text-sky-100 backdrop-blur">
-                KD Sure spotlight
-              </span>
-            ) : null}
-          </div>
-          <h1 className="display-lg mt-5 max-w-5xl !text-white">{project.name}</h1>
-          <p className="mt-4 flex max-w-2xl items-start gap-2 text-sm leading-relaxed text-white/70">
-            <MapPin className="mt-0.5 size-4 shrink-0 text-sky-300" aria-hidden="true" />
-            {project.fullLocation}
-          </p>
-          <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-            <Link href="#tower" className="btn btn-light">
-              <Sparkles className="size-4 text-azure-deep" aria-hidden="true" />
-              Open the 3D tower demo
-            </Link>
-            <a href={whatsappHref(enquiryMessage)} target="_blank" rel="noreferrer" className="btn btn-outline-light">
-              <MessageCircle className="size-4" aria-hidden="true" />
-              Ask for real plans &amp; availability
-            </a>
-          </div>
+
+        {/* Soft generated cloud banks */}
+        <div className="pointer-events-none absolute inset-0 overflow-hidden">
+          <div className="cloud-bank cloud-drift -left-40 bottom-[6%] h-[20rem] w-[34rem] opacity-70 md:h-[26rem] md:w-[44rem]" />
+          <div className="cloud-bank soft peach cloud-drift-slow -right-28 top-[22%] h-[24rem] w-[36rem] md:h-[30rem] md:w-[44rem]" />
+          <div className="cloud-bank cloud-drift bottom-[22%] right-[8%] h-[16rem] w-[28rem] md:h-[22rem] md:w-[36rem]" />
+          <div className="cloud-bank soft peach bottom-[-20%] left-[18%] h-[22rem] w-[44rem] opacity-60 md:h-[26rem] md:w-[54rem]" />
+          {/* Dusk light and legibility veils */}
+          <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(8,14,22,0.82)_0%,rgba(12,20,31,0.5)_26%,rgba(16,26,38,0.16)_52%,rgba(11,18,27,0.5)_100%)]" />
+          <div className="absolute inset-0 hidden lg:block lg:bg-[linear-gradient(90deg,rgba(8,13,20,0.62)_0%,rgba(9,15,23,0.34)_40%,rgba(9,15,23,0)_64%)]" />
+          <div className="absolute inset-0 bg-[radial-gradient(ellipse_60%_50%_at_72%_52%,rgba(255,216,168,0.22),transparent_70%)]" />
+          <div className="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-[#f4f2ee] via-[#f4f2ee]/35 to-transparent" />
         </div>
-      </section>
 
-      {/* Snapshot facts */}
-      <section className="border-b border-line bg-white">
-        <div className="shell grid grid-cols-2 gap-x-6 gap-y-6 py-7 md:grid-cols-4 md:py-8">
-          <div>
-            <p className="label-mono text-[0.56rem] text-muted">Published rate</p>
-            <p className="mt-2 font-display text-xl font-bold tracking-[-0.035em] text-ink md:text-2xl">{project.publishedPrice}</p>
-          </div>
-          <div>
-            <p className="label-mono text-[0.56rem] text-muted">Sizes</p>
-            <p className="mt-2 font-display text-xl font-bold tracking-[-0.035em] text-ink md:text-2xl">{project.publishedArea}</p>
-          </div>
-          <div>
-            <p className="label-mono text-[0.56rem] text-muted">Configurations</p>
-            <p className="mt-2 font-display text-xl font-bold tracking-[-0.035em] text-ink md:text-2xl">{project.publishedConfig}</p>
-          </div>
-          <div>
-            <p className="label-mono text-[0.56rem] text-muted">Possession (published)</p>
-            <p className="mt-2 font-display text-xl font-bold tracking-[-0.035em] text-ink md:text-2xl">{project.publishedPossession}</p>
-          </div>
-        </div>
-      </section>
+        <div className="shell relative z-10 grid items-center gap-6 pb-28 pt-24 md:pb-36 md:pt-28 lg:grid-cols-12 lg:gap-2 lg:pb-32 lg:pt-20">
+          <div className="theme-rise lg:col-span-7">
+            <nav
+              className="flex flex-wrap items-center gap-2 font-jost text-[0.68rem] uppercase tracking-[0.2em] text-white/70"
+              aria-label="Breadcrumb"
+            >
+              <Link
+                href="/projects"
+                className="inline-flex items-center gap-2 transition-colors hover:text-white"
+              >
+                <ArrowLeft className="size-3.5" aria-hidden="true" /> All residences
+              </Link>
+              <span className="text-white/35">/</span>
+              <span className="text-white/90">{project.sector}</span>
+            </nav>
 
-      <section className="shell grid gap-12 py-14 md:py-20 lg:grid-cols-12">
-        <div className="lg:col-span-7 xl:col-span-8">
-          {/* About */}
-          <div>
-            <p className="label-mono text-azure-deep">The project</p>
-            <h2 className="display-md mt-3 max-w-2xl">What KD Sure publishes about {project.name}.</h2>
-            <div className="mt-7 space-y-3">
-              {project.details.map((detail, index) => (
-                <Reveal key={detail} delay={index * 50}>
-                  <div className="flex items-start gap-4 border border-line bg-white p-4 md:p-5">
-                    <span className="mt-0.5 grid size-6 shrink-0 place-items-center bg-skysoft text-azure-deep">
-                      <Check className="size-3.5" strokeWidth={2.6} aria-hidden="true" />
-                    </span>
-                    <p className="text-[0.95rem] leading-relaxed text-ink/85">{cleanText(detail)}</p>
-                  </div>
-                </Reveal>
-              ))}
-            </div>
-            <p className="mt-4 text-[0.72rem] leading-relaxed text-muted">
-              Project highlights are reproduced from KD Sure&apos;s public listing. Amenities, approvals
-              and specifications should be verified against the developer&apos;s sanctioned documents
-              before you commit.
-            </p>
-          </div>
-
-          {/* Gallery */}
-          {gallery.length > 0 ? (
-            <div className="mt-16">
-              <div className="flex items-end justify-between gap-4">
-                <div>
-                  <p className="label-mono text-azure-deep">Gallery</p>
-                  <h2 className="display-md mt-3">A closer look.</h2>
-                </div>
-                <span className="hidden font-mono text-[0.6rem] uppercase tracking-[0.1em] text-muted sm:block">
-                  Developer visuals
+            <div className="mt-8 flex flex-wrap items-center gap-2.5">
+              {project.featuredOrder < 99 ? (
+                <span className="inline-flex items-center gap-1.5 rounded-full border border-white/30 bg-white/15 px-3.5 py-1.5 font-jost text-[0.62rem] uppercase tracking-[0.18em] text-white backdrop-blur">
+                  <Sparkles className="size-3 text-[#ffe4b8]" aria-hidden="true" />
+                  KD Sure spotlight
                 </span>
-              </div>
-              <div className="mt-7 grid gap-3 sm:grid-cols-2">
-                {gallery.map((image, index) => (
-                  <div
-                    key={image}
-                    className={`relative overflow-hidden border border-line bg-skysoft ${
-                      index === 0 ? "aspect-[16/10] sm:col-span-2" : "aspect-[4/3]"
-                    }`}
-                  >
-                    <Image
-                      src={image}
-                      alt={`${project.name} gallery visual ${index + 2}`}
-                      fill
-                      sizes={index === 0 ? "(min-width: 1024px) 60vw, 100vw" : "(min-width: 640px) 30vw, 100vw"}
-                      className="object-cover transition-transform duration-700 hover:scale-[1.025]"
-                    />
-                  </div>
-                ))}
-              </div>
-            </div>
-          ) : null}
-
-          {/* Tower */}
-          <div id="tower" className="mt-16 scroll-mt-24">
-            <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
-              <div>
-                <p className="label-mono text-azure-deep">Interactive concept</p>
-                <h2 className="display-md mt-3">Enter the tower.</h2>
-              </div>
-              <span className="inline-flex w-fit items-center gap-2 border border-line bg-white px-3 py-2 font-mono text-[0.58rem] uppercase tracking-[0.1em] text-muted">
-                <Sparkles className="size-3.5 text-azure-deep" aria-hidden="true" />
-                24 demo floors · sample 3 BHK
+              ) : null}
+              <span className="rounded-full border border-white/25 bg-black/15 px-3.5 py-1.5 font-jost text-[0.62rem] uppercase tracking-[0.18em] text-white/85 backdrop-blur">
+                {project.publishedPossession}
+              </span>
+              <span className="rounded-full border border-white/25 bg-black/15 px-3.5 py-1.5 font-jost text-[0.62rem] uppercase tracking-[0.18em] text-white/85 backdrop-blur">
+                {project.sector}
               </span>
             </div>
-            <p className="mt-4 max-w-2xl text-sm leading-relaxed text-muted">
-              Orbit the building, choose a floor and step inside a representative home. The tower
-              uses {project.name}&apos;s published configurations for context, but its floor count,
-              floor plates, unit positions and interiors are a concept demonstration — not this
-              project&apos;s sanctioned plans or live availability.
+
+            <h1 className="mt-6 max-w-3xl font-jost text-[clamp(2.7rem,7.4vw,6.4rem)] font-[300] leading-[0.9] tracking-[-0.055em] text-white drop-shadow-[0_18px_40px_rgba(10,20,34,0.35)]">
+              {project.name}
+            </h1>
+            <p className="serif-accent mt-3 text-[clamp(1.35rem,2.8vw,2.3rem)] leading-tight text-[#fff6e8]">
+              {project.publishedConfig} residences in {project.sector}.
             </p>
-            <div className="mt-7">
-              <TowerExperienceLoader projectName={project.name} sector={project.sector} configs={project.configs} />
+
+            <p className="mt-6 flex max-w-xl items-start gap-2.5 font-jost text-[0.95rem] leading-relaxed text-white/82">
+              <MapPin className="mt-1 size-4 shrink-0 text-[#ffe4b8]" aria-hidden="true" />
+              {project.fullLocation}
+            </p>
+            <p className="mt-4 max-w-xl font-jost text-[1.02rem] leading-relaxed text-white/75">
+              {copy.lead}
+            </p>
+
+            <div className="mt-7 flex flex-wrap gap-2">
+              <span className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/12 px-4 py-2 font-jost text-xs text-white backdrop-blur">
+                <BedDouble className="size-3.5 text-[#ffe4b8]" aria-hidden="true" />
+                {project.publishedConfig}
+              </span>
+              <span className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/12 px-4 py-2 font-jost text-xs text-white backdrop-blur">
+                <Ruler className="size-3.5 text-[#ffe4b8]" aria-hidden="true" />
+                {project.publishedArea}
+              </span>
+              <span className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/12 px-4 py-2 font-jost text-xs text-white backdrop-blur">
+                <IndianRupee className="size-3.5 text-[#ffe4b8]" aria-hidden="true" />
+                {project.publishedPrice}
+              </span>
+              <span className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/12 px-4 py-2 font-jost text-xs text-white backdrop-blur">
+                <CalendarClock className="size-3.5 text-[#ffe4b8]" aria-hidden="true" />
+                {project.publishedPossession}
+              </span>
             </div>
-            <div className="mt-4 flex flex-col gap-3 border border-line bg-mist/55 p-4 sm:flex-row sm:items-center sm:justify-between">
-              <p className="max-w-xl text-sm leading-relaxed text-ink/75">
-                Want the real thing? Ask KD Sure for the actual floor plans, available floors, all-in
-                pricing and payment plan for {project.name}.
-              </p>
+
+            <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:items-center">
+              <Link
+                href="#experience"
+                className="group inline-flex items-center justify-center gap-3 rounded-full bg-white py-2.5 pl-6 pr-2.5 font-jost text-sm font-medium text-ink shadow-[0_24px_60px_-28px_rgba(0,0,0,0.55)] transition-colors hover:bg-[#fff5e4]"
+              >
+                Enter the residence
+                <span className="grid size-10 place-items-center rounded-full bg-ink text-white transition-transform group-hover:scale-105">
+                  <Play className="ml-0.5 size-4 fill-current" aria-hidden="true" />
+                </span>
+              </Link>
               <a
                 href={whatsappHref(enquiryMessage)}
                 target="_blank"
                 rel="noreferrer"
-                className="btn btn-primary shrink-0 !min-h-[2.6rem] !text-xs"
+                className="inline-flex items-center justify-center gap-2 rounded-full border border-white/45 bg-white/10 px-6 py-3.5 font-jost text-sm font-medium text-white backdrop-blur transition-colors hover:border-white hover:bg-white/20"
               >
-                Request actual plans <ArrowUpRight className="size-4" aria-hidden="true" />
+                <MessageCircle className="size-4" aria-hidden="true" />
+                Book a viewing
               </a>
             </div>
           </div>
 
-          {/* Location */}
-          <div className="mt-16">
-            <p className="label-mono text-azure-deep">Location</p>
-            <h2 className="display-md mt-3">Where it sits.</h2>
-            <div className="mt-7 grid gap-4 border border-line bg-white p-5 sm:grid-cols-[1fr_auto] sm:items-center md:p-6">
-              <div>
-                <p className="flex items-start gap-2 text-sm font-semibold leading-relaxed text-ink">
-                  <MapPin className="mt-0.5 size-4 shrink-0 text-azure-deep" aria-hidden="true" />
-                  {project.fullLocation}
-                </p>
-                <p className="mt-3 text-[0.78rem] leading-relaxed text-muted">
-                  Sector shown on KD Sure&apos;s listing: {project.sector}. The map on this site uses
-                  an approximate sector position; use the link for the exact pin KD Sure publishes.
-                </p>
-              </div>
-              <a href={project.mapUrl} target="_blank" rel="noreferrer" className="btn btn-primary shrink-0">
-                Open location on Google Maps <ArrowUpRight className="size-4" aria-hidden="true" />
-              </a>
+          <div className="theme-rise relative h-[22rem] sm:h-[27rem] lg:col-span-5 lg:h-[42rem]" style={{ animationDelay: "160ms" }}>
+            <CloudTower seed={project.id} />
+            <div className="pointer-events-none absolute inset-x-8 bottom-8 mx-auto flex max-w-xs items-center justify-between gap-3 rounded-full border border-white/25 bg-[#1a2838]/35 px-4 py-2 font-jost text-[0.6rem] uppercase tracking-[0.2em] text-white/85 backdrop-blur-md">
+              <span>Concept tower</span>
+              <span className="h-px flex-1 bg-white/25" />
+              <span>{floors.length} levels shown</span>
             </div>
           </div>
         </div>
 
-        {/* Sticky sidebar */}
-        <aside className="lg:col-span-5 xl:col-span-4">
-          <div className="space-y-4 lg:sticky lg:top-28">
-            <div className="border border-line bg-white p-5 md:p-6">
-              <p className="label-mono text-azure-deep">Make it real</p>
-              <h2 className="mt-3 font-display text-2xl font-bold leading-tight tracking-[-0.035em] text-ink">
-                Get current availability and all-in pricing.
-              </h2>
-              <p className="mt-3 text-sm leading-relaxed text-muted">
-                Published rates are project-level snapshots. Ask the team what is actually available
-                today, on which floor, and what the final cost includes.
-              </p>
-              <div className="mt-5 flex flex-col gap-2.5">
-                <a href={whatsappHref(enquiryMessage)} target="_blank" rel="noreferrer" className="btn btn-primary w-full">
-                  <MessageCircle className="size-4" aria-hidden="true" />
-                  WhatsApp about {project.name}
-                </a>
-                <div className="grid grid-cols-2 gap-2.5">
-                  <a href={telHref()} className="btn btn-outline !min-h-[2.6rem] !px-3 !text-xs">
-                    <Phone className="size-3.5" aria-hidden="true" /> Call
-                  </a>
-                  <a href={mailHref(`Enquiry: ${project.name}, ${project.sector}`)} className="btn btn-outline !min-h-[2.6rem] !px-3 !text-xs">
-                    Email
-                  </a>
-                </div>
-                {project.brochureUrl ? (
-                  <a href={project.brochureUrl} target="_blank" rel="noreferrer" className="btn btn-outline w-full">
-                    <Download className="size-4" aria-hidden="true" />
-                    Open developer brochure (PDF)
-                  </a>
-                ) : null}
-                <Link href={`/roi-calculator?project=${project.slug}`} className="btn btn-outline w-full">
-                  <Calculator className="size-4" aria-hidden="true" />
-                  Run the numbers in ROI studio
-                </Link>
+        <a
+          href="#facts"
+          className="absolute bottom-5 left-1/2 z-10 hidden -translate-x-1/2 flex-col items-center gap-1.5 font-jost text-[0.6rem] uppercase tracking-[0.26em] text-ink/55 md:flex"
+          aria-label="Scroll to residence snapshot"
+        >
+          Scroll to explore
+          <ArrowDown className="size-3.5 animate-bounce" aria-hidden="true" />
+        </a>
+      </section>
+
+      {/* Snapshot facts */}
+      <section id="facts" className="relative scroll-mt-20 bg-[#f4f2ee]">
+        <div className="shell">
+          <div className="grid grid-cols-2 gap-x-8 gap-y-8 border-b border-black/10 py-10 md:grid-cols-4 md:py-12">
+            {[
+              ["Published rate", project.publishedPrice],
+              ["Sizes", project.publishedArea],
+              ["Configurations", project.publishedConfig],
+              ["Possession (published)", project.publishedPossession],
+            ].map(([label, value]) => (
+              <div key={label}>
+                <p className="theme-kicker text-[0.62rem] text-stone">{label}</p>
+                <p className="mt-3 font-jost text-2xl font-light leading-tight tracking-[-0.03em] text-ink md:text-[2rem]">
+                  {value}
+                </p>
               </div>
-              <p className="mt-4 text-[0.7rem] leading-relaxed text-muted">
-                Brochure is hosted by KD Sure&apos;s existing site. Images and project claims belong to
-                the respective developer.
+            ))}
+          </div>
+          <div className="flex flex-wrap items-center justify-between gap-2 py-5 font-jost text-[0.74rem] text-stone">
+            <span>Snapshot from KD Sure&apos;s public listing · checked 29 Dec 2026</span>
+            <span className="inline-flex items-center gap-2">
+              <span className="size-1.5 rounded-full bg-[#c8a66a]" />
+              Apartment · {project.sector}
+            </span>
+          </div>
+        </div>
+      </section>
+
+      {/* Interactive showroom */}
+      <section className="bg-[#f4f2ee] pb-16 md:pb-24">
+        <div className="shell">
+          <div className="mb-8 grid gap-5 md:grid-cols-12 md:items-end">
+            <div className="md:col-span-8">
+              <p className="theme-kicker text-stone">Step inside · Interactive</p>
+              <h2 className="mt-4 font-jost text-4xl font-light leading-[1.02] tracking-[-0.04em] text-ink md:text-5xl">
+                The residence, <span className="serif-accent">floor by floor.</span>
+              </h2>
+            </div>
+            <p className="font-jost text-sm leading-relaxed text-stone md:col-span-4">
+              Orbit the cutaway, choose a floor and enter a representative home with a guided room
+              tour, floor plan and gallery. Every floor, plate and interior here is a concept
+              demonstration — not this project&apos;s sanctioned plans or live inventory.
+            </p>
+          </div>
+
+          <TowerShowroom project={project} floors={floors} />
+        </div>
+      </section>
+
+      {/* Editorial: the residence + gallery + sticky enquiry */}
+      <section className="border-t border-black/5 bg-[#fbfaf8] py-16 md:py-24">
+        <div className="shell grid gap-12 lg:grid-cols-12 lg:gap-10">
+          <div className="lg:col-span-8">
+            <p className="theme-kicker text-stone">The residence</p>
+            <h2 className="mt-4 max-w-2xl font-jost text-4xl font-light leading-[1.02] tracking-[-0.04em] text-ink md:text-[3.4rem]">
+              A considered <span className="serif-accent">address</span> in {project.sector}.
+            </h2>
+            <p className="mt-5 max-w-2xl font-jost text-[1.05rem] leading-relaxed text-ink/70">
+              {copy.body} Published sizes of {project.publishedArea} at {project.publishedPrice},
+              with possession listed as {project.publishedPossession} on KD Sure&apos;s public
+              listing.
+            </p>
+
+            {/* Highlights */}
+            <div className="mt-10">
+              <div className="flex items-center justify-between gap-4">
+                <p className="theme-kicker text-stone">What the listing highlights</p>
+                <span className="font-jost text-[0.72rem] text-stone">
+                  {project.details.length} notes
+                </span>
+              </div>
+              <div className="mt-4 border-t border-black/10">
+                {project.details.map((detail, index) => (
+                  <div
+                    key={detail}
+                    className="grid grid-cols-[2.75rem_1fr] gap-4 border-b border-black/10 py-5"
+                  >
+                    <span className="font-jost text-xs tracking-[0.2em] text-stone">
+                      {String(index + 1).padStart(2, "0")}
+                    </span>
+                    <p className="font-jost text-[1.02rem] leading-relaxed text-ink/80">
+                      {cleanText(detail)}
+                    </p>
+                  </div>
+                ))}
+              </div>
+              <p className="mt-4 max-w-2xl font-jost text-xs leading-relaxed text-stone">
+                Project highlights are reproduced from KD Sure&apos;s public listing. Amenities,
+                approvals and specifications should be verified against the developer&apos;s
+                sanctioned documents before you commit.
               </p>
             </div>
 
-            <div className="border border-line bg-mist/70 p-5 text-xs leading-relaxed text-muted">
-              <p className="label-mono text-[0.56rem] text-azure-deep">Snapshot details</p>
-              <dl className="mt-4 space-y-2.5">
-                <div className="flex justify-between gap-4">
-                  <dt>Sector on our list</dt>
-                  <dd className="text-right font-medium text-ink">{project.sector}</dd>
+            {/* Gallery */}
+            {gallery.length > 0 ? (
+              <div className="mt-16">
+                <div className="flex items-end justify-between gap-4">
+                  <div>
+                    <p className="theme-kicker text-stone">Gallery</p>
+                    <h2 className="mt-3 font-jost text-3xl font-light leading-tight tracking-[-0.035em] text-ink md:text-4xl">
+                      A closer <span className="serif-accent">look.</span>
+                    </h2>
+                  </div>
+                  <span className="hidden font-jost text-[0.72rem] text-stone sm:block">
+                    Developer visuals
+                  </span>
                 </div>
-                <div className="flex justify-between gap-4">
-                  <dt>Type published</dt>
-                  <dd className="text-right font-medium text-ink">Apartment</dd>
+                <div className="mt-6 overflow-hidden rounded-[1.25rem] bg-[#dfe7ee]">
+                  <div className="relative aspect-[16/10]">
+                    <Image
+                      src={gallery[0]}
+                      alt={`${project.name} project visual 1`}
+                      fill
+                      sizes="(min-width: 1024px) 60vw, 100vw"
+                      className="object-cover transition-transform duration-[1200ms] hover:scale-[1.03]"
+                    />
+                  </div>
                 </div>
-                <div className="flex justify-between gap-4">
-                  <dt>Source</dt>
-                  <dd className="text-right font-medium text-ink">kdsure.com</dd>
+                {gallery.length > 1 ? (
+                  <div className="mt-3 grid grid-cols-2 gap-3">
+                    {gallery.slice(1, 5).map((image, index) => (
+                      <div
+                        key={image}
+                        className="relative aspect-[4/3] overflow-hidden rounded-[1rem] bg-[#dfe7ee]"
+                      >
+                        <Image
+                          src={image}
+                          alt={`${project.name} project visual ${index + 2}`}
+                          fill
+                          sizes="(min-width: 1024px) 30vw, 50vw"
+                          className="object-cover transition-transform duration-[1100ms] hover:scale-[1.04]"
+                        />
+                      </div>
+                    ))}
+                  </div>
+                ) : null}
+                <p className="mt-3 font-jost text-xs text-stone">
+                  Images belong to the respective developer and are reproduced from KD Sure&apos;s
+                  public project listing.
+                </p>
+              </div>
+            ) : null}
+          </div>
+
+          {/* Sticky enquiry */}
+          <aside id="enquire" className="scroll-mt-28 lg:col-span-4">
+            <div className="space-y-4 lg:sticky lg:top-24">
+              <div className="rounded-[1.5rem] bg-ink p-6 text-white shadow-[0_36px_80px_-46px_rgba(13,13,12,0.8)] md:p-7">
+                <p className="theme-kicker text-[#e9cfa0]">Make it real</p>
+                <h3 className="mt-4 font-jost text-[1.9rem] font-light leading-[1.06] tracking-[-0.03em] text-white">
+                  Get current availability and{" "}
+                  <span className="serif-accent text-[#f2ddb8]">all-in pricing.</span>
+                </h3>
+                <p className="mt-3 font-jost text-sm leading-relaxed text-white/60">
+                  Published rates are project-level snapshots. Ask the team what is actually
+                  available today, on which floor, and what the final cost includes.
+                </p>
+                <div className="mt-6 flex flex-col gap-2.5">
+                  <a
+                    href={whatsappHref(enquiryMessage)}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex items-center justify-center gap-2 rounded-full bg-white px-5 py-3.5 font-jost text-sm font-medium text-ink transition-colors hover:bg-[#fff4e2]"
+                  >
+                    <MessageCircle className="size-4" aria-hidden="true" />
+                    WhatsApp about {project.name}
+                  </a>
+                  <div className="grid grid-cols-2 gap-2.5">
+                    <a
+                      href={telHref()}
+                      className="inline-flex items-center justify-center gap-2 rounded-full border border-white/25 px-4 py-3 font-jost text-xs font-medium text-white transition-colors hover:border-white hover:bg-white/10"
+                    >
+                      <Phone className="size-3.5" aria-hidden="true" /> Call
+                    </a>
+                    <a
+                      href={mailHref(`Enquiry: ${project.name}, ${project.sector}`)}
+                      className="inline-flex items-center justify-center gap-2 rounded-full border border-white/25 px-4 py-3 font-jost text-xs font-medium text-white transition-colors hover:border-white hover:bg-white/10"
+                    >
+                      Email
+                    </a>
+                  </div>
+                  {project.brochureUrl ? (
+                    <a
+                      href={project.brochureUrl}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="inline-flex items-center justify-center gap-2 rounded-full border border-white/25 px-5 py-3 font-jost text-xs font-medium text-white transition-colors hover:border-white hover:bg-white/10"
+                    >
+                      <Download className="size-3.5" aria-hidden="true" />
+                      Open developer brochure (PDF)
+                    </a>
+                  ) : null}
+                  <Link
+                    href={`/roi-calculator?project=${project.slug}`}
+                    className="inline-flex items-center justify-center gap-2 rounded-full border border-white/25 px-5 py-3 font-jost text-xs font-medium text-white transition-colors hover:border-white hover:bg-white/10"
+                  >
+                    <Calculator className="size-3.5" aria-hidden="true" />
+                    Run the numbers in ROI studio
+                  </Link>
                 </div>
-              </dl>
-              <p className="mt-4 border-t border-line pt-3">
-                Checked 29 Dec 2026. No unit-level availability, RERA number or final price was
-                published with this listing, so none is shown here.
-              </p>
+                <p className="mt-5 font-jost text-[0.7rem] leading-relaxed text-white/40">
+                  Brochure is hosted by KD Sure&apos;s existing site. Images and project claims
+                  belong to the respective developer.
+                </p>
+              </div>
+
+              <div className="rounded-[1.5rem] border border-black/8 bg-white p-6">
+                <p className="theme-kicker text-[0.62rem] text-stone">Snapshot details</p>
+                <dl className="mt-4 space-y-3 font-jost text-[0.82rem]">
+                  <div className="flex justify-between gap-4">
+                    <dt className="text-stone">Sector on our list</dt>
+                    <dd className="text-right font-medium text-ink">{project.sector}</dd>
+                  </div>
+                  <div className="flex justify-between gap-4">
+                    <dt className="text-stone">Type published</dt>
+                    <dd className="text-right font-medium text-ink">Apartment</dd>
+                  </div>
+                  <div className="flex justify-between gap-4">
+                    <dt className="text-stone">Source</dt>
+                    <dd className="text-right font-medium text-ink">kdsure.com</dd>
+                  </div>
+                  <div className="flex justify-between gap-4">
+                    <dt className="text-stone">Possession</dt>
+                    <dd className="text-right font-medium text-ink">
+                      {project.publishedPossession}
+                    </dd>
+                  </div>
+                </dl>
+                <p className="mt-4 border-t border-black/8 pt-4 font-jost text-[0.74rem] leading-relaxed text-stone">
+                  Checked 29 Dec 2026. No unit-level availability, RERA number or final price was
+                  published with this listing, so none is shown here.
+                </p>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      {/* Location */}
+      <section className="bg-[#fbfaf8] pb-16 md:pb-24">
+        <div className="shell">
+          <div className="relative overflow-hidden rounded-[1.75rem] bg-[linear-gradient(135deg,#cbddea_0%,#e6edf1_46%,#f7efe2_100%)] p-7 md:p-12">
+            <div className="cloud-bank soft -right-16 -top-24 h-72 w-[28rem] opacity-80" />
+            <div className="cloud-bank peach -bottom-28 left-1/3 h-64 w-[26rem] opacity-70" />
+            <div className="relative grid gap-8 md:grid-cols-12 md:items-end">
+              <div className="md:col-span-8">
+                <p className="theme-kicker text-stone">Location</p>
+                <h2 className="mt-4 font-jost text-4xl font-light leading-[1.02] tracking-[-0.04em] text-ink md:text-5xl">
+                  Where it <span className="serif-accent">sits.</span>
+                </h2>
+                <p className="mt-5 flex items-start gap-2.5 font-jost text-[1.02rem] leading-relaxed text-ink/85">
+                  <MapPin className="mt-1 size-4 shrink-0 text-[#8a6b3d]" aria-hidden="true" />
+                  {project.fullLocation}
+                </p>
+                <p className="mt-3 max-w-2xl font-jost text-sm leading-relaxed text-stone">
+                  Sector shown on KD Sure&apos;s listing: {project.sector}. The map on this site
+                  uses an approximate sector position; use the link for the exact pin KD Sure
+                  publishes.
+                </p>
+              </div>
+              <div className="flex flex-col gap-2.5 md:col-span-4 md:items-end">
+                <a
+                  href={project.mapUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex w-full items-center justify-center gap-2.5 rounded-full bg-ink px-6 py-3.5 font-jost text-sm font-medium text-white transition-colors hover:bg-[#27261f] md:w-auto"
+                >
+                  Open location on Google Maps
+                  <ArrowUpRight className="size-4" aria-hidden="true" />
+                </a>
+                <Link
+                  href="/explore"
+                  className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-ink/25 px-6 py-3.5 font-jost text-sm font-medium text-ink transition-colors hover:border-ink hover:bg-white/60 md:w-auto"
+                >
+                  See it on the skyline map
+                </Link>
+              </div>
             </div>
           </div>
-        </aside>
+        </div>
       </section>
 
       {/* Related */}
-      <section className="border-t border-line bg-mist/45">
-        <div className="shell py-16 md:py-20">
+      <section className="bg-[#efebe3] py-16 md:py-24">
+        <div className="shell">
           <div className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
             <div>
-              <p className="label-mono text-azure-deep">Keep exploring</p>
-              <h2 className="display-md mt-3">More from the skyline.</h2>
+              <p className="theme-kicker text-stone">Keep exploring</p>
+              <h2 className="mt-4 font-jost text-4xl font-light leading-[1.02] tracking-[-0.04em] text-ink md:text-5xl">
+                More from the <span className="serif-accent">skyline.</span>
+              </h2>
             </div>
-            <Link href="/projects" className="link-underline shrink-0">
-              See all projects <ArrowUpRight className="size-4" aria-hidden="true" />
+            <Link
+              href="/projects"
+              className="inline-flex shrink-0 items-center gap-2 self-start font-jost text-sm font-medium text-ink underline decoration-ink/25 underline-offset-[6px] transition-colors hover:decoration-ink sm:self-auto"
+            >
+              See all residences <ArrowUpRight className="size-4" aria-hidden="true" />
             </Link>
           </div>
-          <div className="mt-9 grid gap-6 md:grid-cols-2 xl:grid-cols-3">
+          <div className="mt-9 grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
             {related.map((item) => (
-              <ProjectCard key={item.slug} project={item} />
+              <Link key={item.slug} href={`/projects/${item.slug}`} className="group block">
+                <div className="relative aspect-[4/3] overflow-hidden rounded-[1.1rem] bg-[#dfe7ee]">
+                  <Image
+                    src={item.images[0]}
+                    alt={`${item.name} exterior`}
+                    fill
+                    sizes="(min-width: 1024px) 30vw, (min-width: 640px) 45vw, 100vw"
+                    className="object-cover transition-transform duration-[1100ms] ease-out group-hover:scale-[1.045]"
+                  />
+                  <span className="absolute left-4 top-4 rounded-full bg-white/90 px-3 py-1 font-jost text-[0.7rem] font-medium tracking-wide text-ink backdrop-blur">
+                    {item.publishedPossession}
+                  </span>
+                  <span className="absolute right-4 top-4 grid size-9 translate-y-1 place-items-center rounded-full bg-white text-ink opacity-0 transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100">
+                    <ArrowUpRight className="size-4" />
+                  </span>
+                </div>
+                <div className="mt-4 flex items-start justify-between gap-4">
+                  <div>
+                    <p className="theme-kicker text-stone">{item.sector}</p>
+                    <h3 className="mt-1.5 font-jost text-[1.3rem] font-normal leading-tight tracking-[-0.02em] text-ink">
+                      {item.name}
+                    </h3>
+                    <p className="mt-1 text-sm text-stone">{item.publishedConfig}</p>
+                  </div>
+                  <div className="shrink-0 text-right">
+                    <p className="font-jost text-[1.02rem] font-medium text-ink">
+                      {item.publishedPrice}
+                    </p>
+                    <p className="mt-1 text-xs text-stone">{item.publishedArea}</p>
+                  </div>
+                </div>
+              </Link>
             ))}
           </div>
         </div>
       </section>
-    </>
+    </div>
   );
 }

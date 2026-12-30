@@ -8,7 +8,7 @@ import { KdLogo } from "@/components/brand/logo";
 import { whatsappHref } from "@/lib/contact";
 
 const links = [
-  { href: "/projects", label: "Homes" },
+  { href: "/#collection", label: "Residences" },
   { href: "/explore", label: "Skyline map" },
   { href: "/find", label: "Fit Finder" },
   { href: "/roi-calculator", label: "ROI studio" },
@@ -37,6 +37,11 @@ export function SiteHeader() {
       document.body.style.overflow = "";
     };
   }, [open]);
+
+  // The new home, residence and About pages carry their own theme-specific headers.
+  const hasOwnHeader =
+    pathname === "/" || pathname === "/about" || (pathname.startsWith("/projects/") && pathname !== "/projects");
+  if (hasOwnHeader) return null;
 
   return (
     <header

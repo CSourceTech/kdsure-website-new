@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { JetBrains_Mono, Manrope, Sora } from "next/font/google";
+import { Instrument_Serif, JetBrains_Mono, Jost, Manrope, Sora } from "next/font/google";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import "./globals.css";
@@ -17,6 +17,21 @@ const manrope = Manrope({
   display: "swap",
 });
 
+const jost = Jost({
+  variable: "--font-jost",
+  subsets: ["latin"],
+  weight: ["200", "300", "400", "500", "600"],
+  display: "swap",
+});
+
+const instrument = Instrument_Serif({
+  variable: "--font-instrument",
+  subsets: ["latin"],
+  weight: "400",
+  style: ["normal", "italic"],
+  display: "swap",
+});
+
 const jetbrains = JetBrains_Mono({
   variable: "--font-jetbrains",
   subsets: ["latin"],
@@ -27,23 +42,23 @@ const jetbrains = JetBrains_Mono({
 export const metadata: Metadata = {
   metadataBase: new URL("https://kdsure.com"),
   title: {
-    default: "KD Sure — Find your place above Noida",
+    default: "KD Sure — Exceptional spaces, thoughtfully presented",
     template: "%s | KD Sure",
   },
   description:
-    "Explore high-rise homes across Noida and Greater Noida West on an interactive skyline map, find your fit, test the numbers and talk to KD Sure.",
+    "High-rise residences, penthouses and new addresses across Noida and Greater Noida West — explored through an interactive skyline, floor-by-floor residences, guided interiors, a fit finder and an ROI studio.",
   keywords: [
     "KD Sure",
-    "property in Noida",
+    "luxury residences Noida",
     "Greater Noida West apartments",
     "Noida Extension projects",
     "3 BHK Noida",
     "4 BHK Greater Noida",
   ],
   openGraph: {
-    title: "KD Sure — Find your place above Noida",
+    title: "KD Sure — Exceptional spaces, thoughtfully presented",
     description:
-      "An interactive way to explore high-rise homes across Noida and Greater Noida West.",
+      "A considered collection of high-rise residences across Noida and Greater Noida West, with interactive skyline and residence tours.",
     type: "website",
     locale: "en_IN",
     siteName: "KD Sure",
@@ -55,7 +70,11 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${sora.variable} ${manrope.variable} ${jetbrains.variable}`}>
+    <html
+      lang="en"
+      data-scroll-behavior="smooth"
+      className={`${sora.variable} ${manrope.variable} ${jetbrains.variable} ${jost.variable} ${instrument.variable}`}
+    >
       <body className="flex min-h-screen flex-col">
         <SiteHeader />
         <main className="flex-1">{children}</main>

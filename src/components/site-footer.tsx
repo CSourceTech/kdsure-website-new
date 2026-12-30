@@ -17,11 +17,11 @@ const columns = [
 
 export function SiteFooter() {
   return (
-    <footer className="relative overflow-hidden bg-ink text-white">
-      <div className="pointer-events-none absolute -right-20 -top-32 size-[30rem] rounded-full bg-azure/20 blur-3xl" />
+    <footer className="relative overflow-hidden bg-obsidian text-white">
+      <div className="pointer-events-none absolute -right-20 -top-32 size-[30rem] rounded-full bg-white/5 blur-3xl" />
       <div className="shell relative grid gap-12 py-16 md:grid-cols-12 md:py-20">
         <div className="md:col-span-5">
-          <div className="[&_span]:!text-white [&_.text-azure-deep]:!text-sky-300">
+          <div className="[&_span]:!text-white [&_.text-azure-deep]:!text-[#c8a66a]">
             <KdLogo />
           </div>
           <p className="mt-6 max-w-sm text-[0.95rem] leading-relaxed text-white/65">
@@ -32,7 +32,7 @@ export function SiteFooter() {
         </div>
 
         <div className="md:col-span-2">
-          <p className="label-mono text-sky-300">Explore</p>
+          <p className="label-mono text-[#c8a66a]">Explore</p>
           <ul className="mt-5 space-y-3">
             {columns[0].links.map((link) => (
               <li key={link.href}>
@@ -45,7 +45,7 @@ export function SiteFooter() {
         </div>
 
         <div className="md:col-span-2">
-          <p className="label-mono text-sky-300">More</p>
+          <p className="label-mono text-[#c8a66a]">More</p>
           <ul className="mt-5 space-y-3 text-sm text-white/70">
             <li>
               <Link href="/about" className="transition-colors hover:text-white">
@@ -66,22 +66,22 @@ export function SiteFooter() {
         </div>
 
         <div className="md:col-span-3">
-          <p className="label-mono text-sky-300">Talk to us</p>
+          <p className="label-mono text-[#c8a66a]">Talk to us</p>
           <ul className="mt-5 space-y-4 text-sm text-white/75">
             <li>
               <a href={telHref()} className="flex items-start gap-3 transition-colors hover:text-white">
-                <Phone className="mt-0.5 size-4 shrink-0 text-sky-300" aria-hidden="true" />
+                <Phone className="mt-0.5 size-4 shrink-0 text-[#c8a66a]" aria-hidden="true" />
                 {contact.phoneDisplay}
               </a>
             </li>
             <li>
               <a href={mailHref()} className="flex items-start gap-3 break-all transition-colors hover:text-white">
-                <Mail className="mt-0.5 size-4 shrink-0 text-sky-300" aria-hidden="true" />
+                <Mail className="mt-0.5 size-4 shrink-0 text-[#c8a66a]" aria-hidden="true" />
                 {contact.email}
               </a>
             </li>
             <li className="flex items-start gap-3">
-              <MapPin className="mt-0.5 size-4 shrink-0 text-sky-300" aria-hidden="true" />
+              <MapPin className="mt-0.5 size-4 shrink-0 text-[#c8a66a]" aria-hidden="true" />
               {contact.location}
             </li>
           </ul>
