@@ -16,6 +16,8 @@ import {
   MapPin,
   Play,
   Ruler,
+  MessageSquare,
+  Phone,
 } from "lucide-react";
 import {
   getDistrictProjects,
@@ -528,6 +530,24 @@ export default function ImmersiveHome() {
           </div>
         </div>
       </section>
+
+      {/* Floating action buttons */}
+      <div className="fixed bottom-4 right-4 flex flex-col-reverse md:flex-col gap-2 md:gap-3 z-50">
+        <div
+          className="group rounded-full bg-white/90 backdrop-blur p-3.5 md:p-4 border border-white/10 hover:shadow-[0_12px_24px_-4px_rgba(0,0,0,0.3)] transition-all"
+          onClick={() => window.open(whatsappHref("Hi KD Sure, I'd like to explore residences."), "_blank" )}
+          aria-label="WhatsApp KD Sure"
+        >
+          <Phone className="size-5 mb-1" />
+        </div>
+        <div
+          className="group rounded-full bg-white/90 backdrop-blur p-3.5 md:p-4 border border-white/10 hover:shadow-[0_12px_24px_-4px_rgba(0,0,0,0.3)] transition-all"
+          onClick={() => window.open("/ai-chat", "_blank" )}
+          aria-label="Property AI Advisor"
+        >
+          <MessageSquare className="size-5" />
+        </div>
+      </div>
 
       {/* Closing */}
       <section className="bg-ink px-5 py-16 text-center text-white md:py-28">
