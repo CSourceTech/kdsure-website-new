@@ -1,12 +1,18 @@
 "use client";
 
-import { Suspense, useEffect, useLayoutEffect, useMemo, useRef } from "react";
+import { Suspense, useEffect, useMemo, useRef } from "react";
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import { useRouter } from "next/navigation";
 import * as THREE from "three";
 import type { KdProject } from "@/data/projects";
 import { SceneGuard } from "./scene-guard";
 import { DistrictFallback } from "./scene-fallbacks";
+import {
+  createFacadeMaterials,
+  disposeFacadeMaterials,
+  useFacadeTextures,
+  type FacadeKey,
+} from "./facades";
 
 type DistrictSceneProps = {
   projects: KdProject[];
@@ -23,26 +29,26 @@ type Slot = {
   d: number;
   h: number;
   style: number;
-  tone: number;
+  facade: FacadeKey;
+};
+
+const FACADE_INDEX: Record<FacadeKey, number> = {
+  ivory: 0,
+  amber: 1,
+  glass: 2,
+  aqua: 3,
 };
 
 const SLOTS: Slot[] = [
-  { slug: "vvip", x: -12.2, z: -5.2, w: 2.8, d: 2.6, h: 10.4, style: 2, tone: 0 },
-  { slug: "ace-hanei", x: -8.6, z: -1.6, w: 2.5, d: 2.4, h: 15.2, style: 0, tone: 1 },
-  { slug: "crc-maesta", x: -5.2, z: -5.4, w: 2.9, d: 2.8, h: 19.4, style: 1, tone: 2 },
-  { slug: "civitech-strings", x: -1.9, z: -8.4, w: 2.5, d: 2.5, h: 13.4, style: 2, tone: 3 },
-  { slug: "irish-platinum", x: 0.6, z: -2.4, w: 3.1, d: 2.9, h: 23.6, style: 0, tone: 1 },
-  { slug: "eldec-la-vida-bela", x: 4.2, z: -6.6, w: 3.0, d: 2.8, h: 18.2, style: 3, tone: 2 },
-  { slug: "crc-joyous", x: 7.3, z: -2.0, w: 2.6, d: 2.5, h: 14.6, style: 1, tone: 0 },
-  { slug: "brook-and-rivulet", x: 10.4, z: -6.0, w: 2.9, d: 2.8, h: 16.8, style: 0, tone: 1 },
-  { slug: "spring-elmas", x: 13.4, z: -2.4, w: 2.5, d: 2.4, h: 10.2, style: 2, tone: 3 },
-];
-
-const BODY_TONES = [
-  { color: "#d8d4cb", band: "#9b958c", glass: 0.05 },
-  { color: "#93b8dc", band: "#eef1f4", glass: 0.14 },
-  { color: "#6f93b9", band: "#cfdce8", glass: 0.18 },
-  { color: "#ebe6dd", band: "#b8ad9c", glass: 0.04 },
+  { slug: "vvip", x: -12.2, z: -5.2, w: 2.8, d: 2.6, h: 10.4, style: 2, facade: "ivory" },
+  { slug: "ace-hanei", x: -8.6, z: -1.6, w: 2.5, d: 2.4, h: 15.2, style: 0, facade: "aqua" },
+  { slug: "crc-maesta", x: -5.2, z: -5.4, w: 2.9, d: 2.8, h: 19.4, style: 1, facade: "glass" },
+  { slug: "civitech-strings", x: -1.9, z: -8.4, w: 2.5, d: 2.5, h: 13.4, style: 2, facade: "amber" },
+  { slug: "irish-platinum", x: 0.6, z: -2.4, w: 3.1, d: 2.9, h: 23.6, style: 0, facade: "ivory" },
+  { slug: "eldec-la-vida-bela", x: 4.2, z: -6.6, w: 3.0, d: 2.8, h: 18.2, style: 3, facade: "aqua" },
+  { slug: "crc-joyous", x: 7.3, z: -2.0, w: 2.6, d: 2.5, h: 14.6, style: 1, facade: "ivory" },
+  { slug: "brook-and-rivulet", x: 10.4, z: -6.0, w: 2.9, d: 2.8, h: 16.8, style: 0, facade: "amber" },
+  { slug: "spring-elmas", x: 13.4, z: -2.4, w: 2.5, d: 2.4, h: 10.2, style: 2, facade: "glass" },
 ];
 
 function seeded(seed: number) {
@@ -51,122 +57,6 @@ function seeded(seed: number) {
     s = (s * 16807) % 2147483647;
     return (s - 1) / 2147483646;
   };
-}
-
-function WindowGrid({
-  w,
-  d,
-  h,
-  seed,
-  gold,
-}: {
-  w: number;
-  d: number;
-  h: number;
-  seed: number;
-  gold: boolean;
-}) {
-  const ref = useRef<THREE.InstancedMesh>(null);
-  const rows = Math.max(3, Math.floor(h / 0.86) - 1);
-  const cols = Math.max(2, Math.floor(w / 0.62));
-  const sideCols = Math.max(1, Math.floor(d / 0.9));
-
-  const count = rows * cols + rows * sideCols * 2;
-  const { matrices, colors } = useMemo(() => {
-    const random = seeded(seed);
-    const mats: THREE.Matrix4[] = [];
-    const colsArr: THREE.Color[] = [];
-    const dummy = new THREE.Object3D();
-    const lit = gold ? ["#ffe2ae", "#e8bd7c", "#fff1d4"] : ["#fff0d2", "#eecb93", "#d8e8f6"];
-    const dim = ["#50657a", "#31465b", "#7894ab"];
-    const push = (x: number, y: number, z: number, sx: number, sy: number, sz: number) => {
-      dummy.position.set(x, y, z);
-      dummy.scale.set(sx, sy, sz);
-      dummy.updateMatrix();
-      mats.push(dummy.matrix.clone());
-      const isLit = random() < (gold ? 0.58 : 0.46);
-      const palette = isLit ? lit : dim;
-      colsArr.push(new THREE.Color(palette[Math.floor(random() * palette.length)]));
-    };
-    for (let r = 0; r < rows; r++) {
-      const y = 0.72 + r * ((h - 1.1) / Math.max(1, rows - 1));
-      const floorShare = (random() - 0.35) * 0.4;
-      for (let c = 0; c < cols; c++) {
-        const x = -w / 2 + ((c + 0.5) * w) / cols;
-        // Some window cells are skipped, giving each floor a hand-set, inhabited pattern.
-        if (random() < Math.abs(floorShare) * 0.3) continue;
-        push(x, y, d / 2 + 0.018, (w / cols) * 0.7, 0.46, 0.03);
-      }
-      for (let s = 0; s < 2; s++) {
-        const side = s === 0 ? -1 : 1;
-        for (let c = 0; c < sideCols; c++) {
-          const z = -d / 2 + ((c + 0.5) * d) / sideCols;
-          push(side * (w / 2 + 0.018), y, z, 0.03, 0.46, (d / sideCols) * 0.62);
-        }
-      }
-    }
-    return { matrices: mats, colors: colsArr };
-  }, [d, gold, h, rows, cols, sideCols, seed, w]);
-
-  useLayoutEffect(() => {
-    const mesh = ref.current;
-    if (!mesh) return;
-    for (let i = 0; i < Math.min(matrices.length, count); i++) {
-      mesh.setMatrixAt(i, matrices[i]);
-      mesh.setColorAt(i, colors[i]);
-    }
-    mesh.instanceMatrix.needsUpdate = true;
-    if (mesh.instanceColor) mesh.instanceColor.needsUpdate = true;
-  }, [colors, count, matrices]);
-
-  return (
-    <instancedMesh
-      ref={ref}
-      args={[undefined, undefined, count]}
-      frustumCulled={false}
-    >
-      <boxGeometry args={[1, 1, 1]} />
-      <meshBasicMaterial toneMapped={false} />
-    </instancedMesh>
-  );
-}
-
-function Bands({
-  w,
-  d,
-  h,
-  color,
-}: {
-  w: number;
-  d: number;
-  h: number;
-  color: string;
-}) {
-  const ref = useRef<THREE.InstancedMesh>(null);
-  const rows = Math.max(3, Math.floor(h / 0.86));
-  const matrices = useMemo(() => {
-    const dummy = new THREE.Object3D();
-    return Array.from({ length: rows }, (_, i) => {
-      dummy.position.set(0, 0.98 + i * 0.86, 0);
-      dummy.scale.set(w + 0.22, 0.055, d + 0.22);
-      dummy.updateMatrix();
-      return dummy.matrix.clone();
-    });
-  }, [d, rows, w]);
-
-  useLayoutEffect(() => {
-    const mesh = ref.current;
-    if (!mesh) return;
-    matrices.forEach((matrix, i) => mesh.setMatrixAt(i, matrix));
-    mesh.instanceMatrix.needsUpdate = true;
-  }, [matrices]);
-
-  return (
-    <instancedMesh ref={ref} args={[undefined, undefined, rows]} frustumCulled={false}>
-      <boxGeometry args={[1, 1, 1]} />
-      <meshStandardMaterial color={color} roughness={0.55} metalness={0.2} />
-    </instancedMesh>
-  );
 }
 
 function Crown({
@@ -299,19 +189,19 @@ function CityContext() {
 function Tower({
   project,
   slot,
+  texture,
   hovered,
   onHover,
 }: {
   project: KdProject;
   slot: Slot;
+  texture: THREE.Texture;
   hovered: boolean;
   onHover: (slug: string | null) => void;
 }) {
   const router = useRouter();
   const group = useRef<THREE.Group>(null);
   const haloMat = useRef<THREE.MeshBasicMaterial>(null);
-  const tone = BODY_TONES[slot.tone];
-  const seed = project.id * 7919 + slot.x * 31;
 
   useFrame((_, delta) => {
     const g = group.current;
@@ -327,26 +217,61 @@ function Tower({
     }
   });
 
+  // Real project photography mapped onto the tower, all graded to the same
+  // champagne-and-sky palette with one shared floor rhythm.
+  const materials = useMemo(
+    () =>
+      createFacadeMaterials(texture, slot.w, slot.h, slot.d, {
+        tileHeight: 7.2,
+        tint: "#fff9f0",
+        roughness: 0.46,
+        metalness: 0.18,
+        emissiveIntensity: 0.12,
+        offsetY: ((project.id * 37) % 100) / 640,
+      }),
+    [project.id, slot.d, slot.h, slot.w, texture],
+  );
+
+  useEffect(() => () => disposeFacadeMaterials(materials), [materials]);
+
+  useEffect(() => {
+    materials.forEach((material) => {
+      if (material instanceof THREE.MeshStandardMaterial) {
+        material.emissiveIntensity = hovered ? 0.36 : 0.12;
+      }
+    });
+  }, [hovered, materials]);
+
   const body = useMemo(
     () => (
       <>
-        <mesh position={[0, slot.h / 2, 0]}>
+        <mesh position={[0, slot.h / 2, 0]} material={materials}>
           <boxGeometry args={[slot.w, slot.h, slot.d]} />
-          <meshPhysicalMaterial
-            color={tone.color}
-            roughness={tone.glass > 0.1 ? 0.2 : 0.52}
-            metalness={tone.glass > 0.1 ? 0.32 : 0.08}
-            clearcoat={tone.glass > 0.1 ? 0.75 : 0.2}
-            transparent={tone.glass > 0.1}
-            opacity={tone.glass > 0.1 ? 0.9 : 1}
-          />
         </mesh>
-        <Bands w={slot.w} d={slot.d} h={slot.h} color={tone.band} />
-        <WindowGrid w={slot.w} d={slot.d} h={slot.h} seed={seed} gold={slot.tone % 2 === 1} />
+        {/* Champagne corner fins frame each tower in the shared palette. */}
+        {[
+          [-1, -1],
+          [1, -1],
+          [-1, 1],
+          [1, 1],
+        ].map(([sx, sz]) => (
+          <mesh
+            key={`${sx}${sz}`}
+            position={[sx * (slot.w / 2), slot.h / 2, sz * (slot.d / 2)]}
+          >
+            <boxGeometry args={[0.11, slot.h, 0.11]} />
+            <meshStandardMaterial color="#eadbc2" roughness={0.45} metalness={0.22} />
+          </mesh>
+        ))}
+        {/* Roof parapet */}
+        <mesh position={[0, slot.h + 0.05, 0]}>
+          <boxGeometry args={[slot.w + 0.26, 0.16, slot.d + 0.26]} />
+          <meshStandardMaterial color="#e6d7be" roughness={0.55} metalness={0.15} />
+        </mesh>
         <Crown style={slot.style} w={slot.w} d={slot.d} h={slot.h} hovered={hovered} />
       </>
     ),
-    [hovered, seed, slot.d, slot.h, slot.style, slot.tone, slot.w, tone],
+    [hovered, materials, slot.d, slot.h, slot.style, slot.w],
   );
 
   return (
@@ -414,6 +339,7 @@ function District({
   onHover,
   reducedMotion,
 }: DistrictSceneProps) {
+  const facades = useFacadeTextures();
   const items = useMemo(() => {
     const bySlug = new Map(projects.map((p) => [p.slug, p]));
     const used = new Set<string>();
@@ -455,6 +381,7 @@ function District({
           key={project.slug}
           project={project}
           slot={slot}
+          texture={facades[FACADE_INDEX[slot.facade]] ?? facades[0]}
           hovered={hoveredSlug === project.slug}
           onHover={onHover}
         />

@@ -85,6 +85,13 @@ on kdsure.com on **29 December 2026**:
 - `public/projects` images, project names, brochures and descriptions belong to their
   respective developers and are used for the project's own listings.
 
+The 3D towers are clad with real project photography: `public/scenes/facade-*.jpg`
+are cropped from KD Sure's own covers (VVIP, Brook & Rivulet, Civitech Strings,
+Amrapali Leisure Park), seamless-wrapped vertically and colour-graded to one shared
+champagne-stone / sky-blue-glass palette. The same four textures and corner chrome
+are used by the home skyline, the property concept tower and the no-WebGL fallbacks,
+so every building reads as one cohesive development.
+
 The 3D skyline, cloud tower, 10-floor showroom cutaway, representative floor plan and
 six-room interior tour are **concept visualisations**, not any project's sanctioned
 plans. Floor positions, unit layouts, room sizes and showroom levels are demo values
@@ -95,7 +102,7 @@ availability, prices, RERA number or sanctioned plan is invented.
 
 - **Plot inventory** — KD Sure's public list has no plots. The plot path in the Fit Finder captures a qualified brief; no plot listings are invented. Once a verified plot sheet/masterplan exists, add a plot data model, plot map and plot explorer.
 - **Floor-by-floor inventory** — current prices/availability are project-level. A verified feed (floor, unit, type, area, facing, status, price) would let the tower show real availability and real floor plans instead of the concept demo.
-- **High-fidelity 3D assets** — current buildings, showroom and interiors are procedural. Real floor plans/CAD/BIM/GLB files from the developer are needed for faithful tower and interior models.
+- **High-fidelity 3D assets** — tower facades now use real project photography, but the building geometry, showroom and interiors are still procedural. Real floor plans/CAD/BIM/GLB files from the developer are needed for faithful tower geometry and interior models.
 - **Lead storage** — contact and WhatsApp actions work, but enquiries are not yet persisted or emailed. Add Supabase (or another CRM) plus a staff inventory screen.
 
 ## Design references

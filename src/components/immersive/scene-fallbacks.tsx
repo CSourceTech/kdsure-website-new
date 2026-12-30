@@ -2,42 +2,79 @@
 
 import Link from "next/link";
 import type { KdProject } from "@/data/projects";
+import { facadeUrl, type FacadeKey } from "./facades";
 
-function seeded(seed: number) {
-  let s = seed;
-  return () => {
-    s = (s * 16807) % 2147483647;
-    return (s - 1) / 2147483646;
-  };
-}
-
-const FALLBACK_SLOTS = [
-  { left: 5, width: 9, height: 52, tone: 0 },
-  { left: 15, width: 9, height: 70, tone: 1 },
-  { left: 27, width: 11, height: 88, tone: 2 },
-  { left: 36, width: 9, height: 64, tone: 3 },
-  { left: 48, width: 12, height: 96, tone: 1 },
-  { left: 60, width: 11, height: 82, tone: 2 },
-  { left: 71, width: 9, height: 66, tone: 0 },
-  { left: 82, width: 10, height: 78, tone: 1 },
-  { left: 93, width: 10, height: 54, tone: 3 },
+const FALLBACK_SLOTS: Array<{
+  left: number;
+  width: number;
+  height: number;
+  facade: FacadeKey;
+}> = [
+  { left: 5, width: 9, height: 52, facade: "ivory" },
+  { left: 15, width: 9, height: 70, facade: "glass" },
+  { left: 27, width: 11, height: 88, facade: "amber" },
+  { left: 36, width: 9, height: 64, facade: "aqua" },
+  { left: 48, width: 12, height: 96, facade: "ivory" },
+  { left: 60, width: 11, height: 82, facade: "amber" },
+  { left: 71, width: 9, height: 66, facade: "glass" },
+  { left: 82, width: 10, height: 78, facade: "aqua" },
+  { left: 93, width: 10, height: 54, facade: "ivory" },
 ];
 
-const FALLBACK_TONES = [
-  { body: "#d8d4cb", glass: "#9b958c", frame: "#c4bfb4" },
-  { body: "#93b8dc", glass: "#eef1f4", frame: "#cbd9e7" },
-  { body: "#6f93b9", glass: "#cfdce8", frame: "#b6c9db" },
-  { body: "#ebe6dd", glass: "#b8ad9c", frame: "#d6cec1" },
-];
+/** Shared sky-blue / champagne grade so every tower reads as one development. */
+const SHARED_SHADE =
+  "linear-gradient(90deg, rgba(20,38,60,0.42) 0%, rgba(20,38,60,0.08) 13%, rgba(255,238,210,0.10) 48%, rgba(255,238,210,0.2) 82%, rgba(20,38,60,0.44) 100%)";
 
-function towerWindows(seed: number) {
-  const random = seeded(seed);
-  const cols = 4;
-  const rows = 14;
-  return Array.from({ length: rows * cols }, () => {
-    const roll = random();
-    return roll < 0.46 ? "#ffe0ad" : roll < 0.66 ? "#e7be86" : "#5d7f9c";
-  });
+/** Real project facade texture with the shared slab, glass and champagne trim overlays. */
+function TowerFacade({
+  facade,
+  active,
+  slabStep,
+}: {
+  facade: FacadeKey;
+  active?: boolean;
+  slabStep: string;
+}) {
+  return (
+    <>
+      <div
+        className="absolute inset-0 bg-cover"
+        style={{
+          backgroundImage: `url(${facadeUrl(facade)})`,
+          backgroundSize: "100% auto",
+          backgroundRepeat: "repeat-y",
+          backgroundPosition: "center top",
+        }}
+      />
+      <div className="pointer-events-none absolute inset-0" style={{ background: SHARED_SHADE }} />
+      {/* Champagne floor slabs */}
+      <div
+        className="pointer-events-none absolute inset-0"
+        style={{
+          background: `repeating-linear-gradient(180deg, rgba(242,227,204,0.5) 0 1.5px, rgba(242,227,204,0) 1.5px ${slabStep})`,
+        }}
+      />
+      {/* Sky glass balcony rows */}
+      <div
+        className="pointer-events-none absolute inset-x-[9%] inset-y-0 opacity-25"
+        style={{
+          background: `repeating-linear-gradient(180deg, rgba(143,184,210,0.9) 0 1.5px, rgba(143,184,210,0) 1.5px ${slabStep})`,
+        }}
+      />
+      {/* Champagne corner fins */}
+      <div className="pointer-events-none absolute inset-y-0 left-0 w-[8%] bg-gradient-to-r from-[#f0dfc2]/90 via-[#d9c6a7]/45 to-transparent" />
+      <div className="pointer-events-none absolute inset-y-0 right-0 w-[8%] bg-gradient-to-l from-[#f0dfc2]/90 via-[#d9c6a7]/45 to-transparent" />
+      {active ? (
+        <div
+          className="pointer-events-none absolute inset-0"
+          style={{
+            background: "linear-gradient(180deg, rgba(255,220,165,0.5), rgba(255,220,165,0.08))",
+            mixBlendMode: "soft-light",
+          }}
+        />
+      ) : null}
+    </>
+  );
 }
 
 /** Static CSS skyline used when WebGL is unavailable. Towers stay clickable. */
@@ -73,9 +110,7 @@ export function DistrictFallback({
       {FALLBACK_SLOTS.map((slot, index) => {
         const project = projects[index % projects.length];
         if (!project) return null;
-        const tone = FALLBACK_TONES[slot.tone];
         const active = hoveredSlug === project.slug;
-        const windows = towerWindows(project.id * 31 + index * 17);
         return (
           <Link
             key={project.slug}
@@ -85,7 +120,7 @@ export function DistrictFallback({
             onMouseLeave={() => onHover(null)}
             onFocus={() => onHover(project.slug)}
             onBlur={() => onHover(null)}
-            className="group absolute bottom-0 block -translate-x-1/2 transition-[transform,filter] duration-500 ease-out hover:-translate-y-2 focus-visible:-translate-y-2 focus-visible:outline-none"
+            className="group absolute bottom-0 flex -translate-x-1/2 flex-col items-center transition-[transform,filter] duration-500 ease-out hover:-translate-y-2 focus-visible:-translate-y-2 focus-visible:outline-none"
             style={{
               left: `${slot.left}%`,
               width: `${slot.width}%`,
@@ -98,34 +133,17 @@ export function DistrictFallback({
           >
             {/* Crown */}
             <div
-              className="mx-auto h-[5%] w-[38%] rounded-t-[3px]"
-              style={{ background: tone.frame }}
+              className="h-[4%] w-[44%] rounded-t-[2px]"
+              style={{ background: "linear-gradient(90deg,#c9b696,#f2e4cc 48%,#b7a481)" }}
             />
-            <div
-              className="relative flex h-[95%] flex-col overflow-hidden rounded-t-[4px] border-x border-t border-white/40"
-              style={{
-                background: `linear-gradient(90deg, ${tone.body} 0%, ${tone.body} 14%, ${tone.frame} 14%, ${tone.frame} 20%, ${tone.body} 20%, ${tone.body} 80%, ${tone.frame} 80%, ${tone.frame} 86%, ${tone.body} 86%, ${tone.body} 100%)`,
-              }}
-            >
-              {/* Balcony bands + glazing */}
-              <div className="absolute inset-x-[12%] inset-y-[4%] flex flex-col justify-between gap-px overflow-hidden bg-white/10">
-                {Array.from({ length: 14 }).map((_, row) => (
-                  <div
-                    key={row}
-                    className="grid min-h-0 flex-1 grid-cols-4 gap-[2px] border-b border-white/45 bg-white/15 p-[1px]"
-                  >
-                    {windows.slice(row * 4, row * 4 + 4).map((color, cell) => (
-                      <span
-                        key={cell}
-                        className="block h-full w-full"
-                        style={{ background: color, opacity: 0.92 }}
-                      />
-                    ))}
-                  </div>
-                ))}
-              </div>
-              <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,rgba(255,255,255,0.28),transparent_32%,rgba(8,18,30,0.16))]" />
+            <div className="relative h-[92%] w-full overflow-hidden rounded-t-[3px] border-x border-t border-white/50">
+              <TowerFacade facade={slot.facade} active={active} slabStep="7.69%" />
             </div>
+            {/* Lobby / base */}
+            <div
+              className="h-[4%] w-[108%] rounded-b-[2px]"
+              style={{ background: "linear-gradient(180deg,#dfcfb5,#a99a82)" }}
+            />
           </Link>
         );
       })}
@@ -136,105 +154,63 @@ export function DistrictFallback({
   );
 }
 
-/** Static SVG tower used when WebGL is unavailable on the property hero. */
-export function CloudTowerFallback({ seed = 1 }: { seed?: number }) {
-  const floors = 26;
-  const random = seeded(seed);
-  const windows: Array<{ x: number; y: number; fill: string; side?: boolean }> = [];
-  for (let f = 0; f < floors; f++) {
-    const y = 452 - f * 15.4;
-    for (let c = 0; c < 3; c++) {
-      if (random() < 0.16) continue;
-      const warm = random() < 0.58;
-      windows.push({
-        x: 150 + c * 21 + 3,
-        y: y + 4,
-        fill: warm ? (random() > 0.5 ? "#ffe3b2" : "#e9bf7d") : "#53718a",
-      });
-    }
-    for (const side of [-1, 1]) {
-      if (random() < 0.24) continue;
-      windows.push({
-        x: side === -1 ? 122 : 238,
-        y: y + 4,
-        fill: random() < 0.5 ? "#ffe3b2" : "#67849a",
-        side: true,
-      });
-    }
-  }
-
+/** CSS tower with the real facade texture, used when WebGL is unavailable. */
+export function CloudTowerFallback() {
   return (
-    <div className="flex h-full w-full items-end justify-center">
-      <svg
-        viewBox="0 0 360 520"
-        preserveAspectRatio="xMidYMax meet"
-        className="h-full w-full max-w-md"
-        role="img"
-        aria-label="Concept tower illustration"
-      >
-        <defs>
-          <linearGradient id="tower-glass" x1="0" y1="0" x2="1" y2="0">
-            <stop offset="0%" stopColor="#4d7595" />
-            <stop offset="48%" stopColor="#7ea6c2" />
-            <stop offset="100%" stopColor="#456888" />
-          </linearGradient>
-          <linearGradient id="tower-stone" x1="0" y1="0" x2="1" y2="0">
-            <stop offset="0%" stopColor="#d7cdbd" />
-            <stop offset="100%" stopColor="#b5a996" />
-          </linearGradient>
-          <linearGradient id="tower-base" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stopColor="#c6bcab" />
-            <stop offset="100%" stopColor="#8d8374" />
-          </linearGradient>
-          <radialGradient id="tower-glow" cx="50%" cy="50%" r="50%">
-            <stop offset="0%" stopColor="#ffd9a3" stopOpacity="0.55" />
-            <stop offset="100%" stopColor="#ffd9a3" stopOpacity="0" />
-          </radialGradient>
-        </defs>
-
-        <ellipse cx="180" cy="470" rx="150" ry="44" fill="url(#tower-glow)" />
-        <ellipse cx="180" cy="486" rx="128" ry="12" fill="#1b2836" opacity="0.25" />
-
+    <div className="flex h-full w-full items-end justify-center px-4 pb-2">
+      <div className="relative flex h-[80%] w-[min(36vw,150px)] min-w-[104px] flex-col items-center">
+        {/* Antenna + crown */}
+        <span className="h-[5%] w-[2px] bg-[#efe3cd]/80" />
+        <div
+          className="h-[4%] w-[42%] rounded-t-[3px] border border-white/40"
+          style={{ background: "linear-gradient(90deg,#c9b696,#f3e5cd 48%,#b7a481)" }}
+        />
+        <div className="h-[2%] w-[64%] rounded-t-[2px] bg-[#e6d6bc]" />
+        {/* Tower body */}
+        <div className="relative w-full flex-1 overflow-hidden rounded-t-[3px] border-x border-t border-white/55 shadow-[0_28px_70px_-20px_rgba(6,14,26,0.6)]">
+          <div
+            className="absolute inset-0 bg-cover"
+            style={{
+              backgroundImage: `url(${facadeUrl("amber")})`,
+              backgroundSize: "auto 50%",
+              backgroundRepeat: "repeat-y",
+              backgroundPosition: "center top",
+            }}
+          />
+          <div className="pointer-events-none absolute inset-0" style={{ background: SHARED_SHADE }} />
+          <div
+            className="pointer-events-none absolute inset-0"
+            style={{
+              background:
+                "repeating-linear-gradient(180deg, rgba(242,227,204,0.55) 0 1.5px, rgba(242,227,204,0) 1.5px 3.846%)",
+            }}
+          />
+          <div
+            className="pointer-events-none absolute inset-x-[9%] inset-y-0 opacity-25"
+            style={{
+              background:
+                "repeating-linear-gradient(180deg, rgba(143,184,210,0.9) 0 1.5px, rgba(143,184,210,0) 1.5px 3.846%)",
+            }}
+          />
+          {/* Champagne corner fins + light cap */}
+          <div className="pointer-events-none absolute inset-y-0 left-0 w-[8%] bg-gradient-to-r from-[#f0dfc2]/90 via-[#d9c6a7]/45 to-transparent" />
+          <div className="pointer-events-none absolute inset-y-0 right-0 w-[8%] bg-gradient-to-l from-[#f0dfc2]/90 via-[#d9c6a7]/45 to-transparent" />
+          <div className="pointer-events-none absolute inset-x-0 top-0 h-3 bg-gradient-to-b from-[#f2e3cb] to-transparent opacity-80" />
+        </div>
         {/* Podium */}
-        <rect x="96" y="466" width="168" height="11" rx="2" fill="url(#tower-base)" />
-        <rect x="110" y="454" width="140" height="14" rx="2" fill="#c9bfaf" />
-        <rect x="132" y="459" width="36" height="9" fill="#ffd9a0" opacity="0.55" />
-        <rect x="194" y="459" width="26" height="9" fill="#ffe3b2" opacity="0.45" />
-
-        {/* Side stone bays */}
-        <rect x="119" y="38" width="10" height="418" fill="url(#tower-stone)" />
-        <rect x="231" y="38" width="10" height="418" fill="url(#tower-stone)" />
-
-        {/* Core glazing */}
-        <rect x="129" y="34" width="102" height="422" fill="url(#tower-glass)" />
-        <rect x="147" y="34" width="6" height="422" fill="#e3d8c7" opacity="0.8" />
-        <rect x="207" y="34" width="6" height="422" fill="#e3d8c7" opacity="0.8" />
-
-        {/* Slabs and balconies */}
-        {Array.from({ length: floors + 1 }).map((_, f) => {
-          const y = 450 - f * 15.4;
-          return (
-            <g key={f}>
-              <rect x="112" y={y} width="136" height="2.6" fill="#d9cfbe" />
-              <rect x="122" y={y - 2} width="116" height="1.6" fill="#8fb8d2" opacity="0.55" />
-            </g>
-          );
-        })}
-
-        {/* Lit and cool windows */}
-        {windows.map((win, index) =>
-          win.side ? (
-            <rect key={index} x={win.x} y={win.y} width="2.4" height="6" fill={win.fill} opacity="0.9" />
-          ) : (
-            <rect key={index} x={win.x} y={win.y} width="15" height="6.4" fill={win.fill} opacity="0.92" />
-          ),
-        )}
-
-        {/* Roof crown */}
-        <rect x="126" y="27" width="108" height="8" rx="2" fill="#d8cfc0" />
-        <rect x="150" y="16" width="60" height="11" rx="2" fill="#c7bcaa" />
-        <rect x="186" y="2" width="2.4" height="16" fill="#efe6d8" />
-      </svg>
+        <div className="flex h-[9%] w-[118%] flex-col">
+          <div
+            className="h-[38%] w-full rounded-t-[2px]"
+            style={{ background: "linear-gradient(180deg,#e9dac1,#c7b394)" }}
+          />
+          <div
+            className="relative h-[62%] w-full"
+            style={{ background: "linear-gradient(180deg,#b8a688,#8f7f67)" }}
+          >
+            <span className="absolute left-1/2 top-[22%] h-[38%] w-[42%] -translate-x-1/2 rounded-t-[2px] bg-[#ffe0ab]/80 blur-[0.3px]" />
+          </div>
+        </div>
+      </div>
     </div>
   );
 }
