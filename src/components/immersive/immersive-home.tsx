@@ -531,22 +531,27 @@ export default function ImmersiveHome() {
         </div>
       </section>
 
-      {/* Floating action buttons */}
-      <div className="fixed bottom-4 right-4 flex flex-col-reverse md:flex-col gap-2 md:gap-3 z-50">
-        <div
-          className="group rounded-full bg-white/90 backdrop-blur p-3.5 md:p-4 border border-white/10 hover:shadow-[0_12px_24px_-4px_rgba(0,0,0,0.3)] transition-all"
-          onClick={() => window.open(whatsappHref("Hi KD Sure, I'd like to explore residences."), "_blank" )}
+      {/* Floating action buttons - mobile-first, stable positioning */}
+      <div className="fixed bottom-4 right-4 flex flex-col gap-2 md:flex-row md:gap-3 z-50">
+        {/* WhatsApp floating button */}
+        <a
+          href="https://wa.me/919540066755?text=Hi%20KD%20Sure%2C%20I'd%20like%20to%20explore%20residences."
+          target="_blank"
+          rel="noreferrer"
+          className="group rounded-full bg-white/90 backdrop-blur p-3 md:p-4 border border-white/10 shadow-sm hover:shadow-[0_12px_24px_-4px_rgba(0,0,0,0.3)] transition-all duration-200 flex items-center justify-center w-12 h-12 flex-shrink-0"
           aria-label="WhatsApp KD Sure"
         >
-          <Phone className="size-5 mb-1" />
-        </div>
-        <div
-          className="group rounded-full bg-white/90 backdrop-blur p-3.5 md:p-4 border border-white/10 hover:shadow-[0_12px_24px_-4px_rgba(0,0,0,0.3)] transition-all"
-          onClick={() => window.open("/ai-chat", "_blank" )}
+          <Phone className="size-5" />
+        </a>
+
+        {/* AI Property Advisor floating button */}
+        <a
+          href="/contact"
+          className="group rounded-full bg-white/90 backdrop-blur p-3 md:p-4 border border-white/10 shadow-sm hover:shadow-[0_12px_24px_-4px_rgba(0,0,0,0.3)] transition-all duration-200 flex items-center justify-center w-12 h-12 flex-shrink-0"
           aria-label="Property AI Advisor"
         >
           <MessageSquare className="size-5" />
-        </div>
+        </a>
       </div>
 
       {/* Closing */}
