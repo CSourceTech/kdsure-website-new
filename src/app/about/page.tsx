@@ -97,21 +97,21 @@ export default function AboutPage() {
       <DotNav />
 
       {/* Hero */}
-      <section id="about" className="relative scroll-mt-24 border-b border-black/10">
-        <div className="shell grid gap-12 pb-16 pt-14 md:pb-24 md:pt-24 lg:grid-cols-12">
+      <section id="about" className="relative scroll-mt-20 border-b border-black/10 md:scroll-mt-24">
+        <div className="shell grid gap-10 pb-12 pt-8 md:gap-12 md:pb-24 md:pt-20 lg:grid-cols-12">
           <div className="lg:col-span-9">
             <p className="theme-kicker text-stone">About KD Sure</p>
-            <h1 className="mt-6 max-w-5xl font-jost text-[clamp(2.9rem,8.4vw,7.6rem)] font-[300] leading-[0.9] tracking-[-0.055em] text-ink">
+            <h1 className="mt-4 max-w-5xl font-jost text-[clamp(2.35rem,11vw,7.6rem)] font-[300] leading-[0.94] tracking-[-0.05em] text-ink md:mt-6 md:leading-[0.9] md:tracking-[-0.055em]">
               A clearer way to read the{" "}
               <span className="serif-accent font-normal">skyline.</span>
             </h1>
-            <p className="mt-8 max-w-2xl font-jost text-[1.12rem] leading-relaxed text-ink/70 md:text-[1.2rem]">
+            <p className="mt-6 max-w-2xl font-jost text-[1.02rem] leading-relaxed text-ink/70 md:mt-8 md:text-[1.2rem]">
               KD Sure helps buyers and investors compare high-rise homes across Noida and Greater
               Noida West. This site turns the {projects.length} apartment projects KD Sure already
               publishes into a map, a guided shortlist and a set of tools you can question.
             </p>
-            <div className="mt-9 flex flex-col gap-4 sm:flex-row sm:items-center">
-              <Link href="/find" className="bracket-btn px-7 py-4 text-sm">
+            <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:items-center md:mt-9 md:gap-4">
+              <Link href="/find" className="bracket-btn w-full px-7 py-4 text-sm sm:w-auto">
                 Find my fit <ArrowRight className="ml-2 size-4" aria-hidden="true" />
               </Link>
               <a
@@ -120,7 +120,7 @@ export default function AboutPage() {
                 )}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex items-center justify-center gap-2 rounded-full border border-ink/25 px-6 py-3.5 font-jost text-sm font-medium text-ink transition-colors hover:border-ink hover:bg-white"
+                className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-ink/25 px-6 py-3.5 font-jost text-sm font-medium text-ink transition-colors hover:border-ink hover:bg-white sm:w-auto"
               >
                 <MessageCircle className="size-4" aria-hidden="true" /> Talk to KD Sure
               </a>
@@ -174,23 +174,23 @@ export default function AboutPage() {
       </section>
 
       {/* Services */}
-      <section id="services" className="scroll-mt-24 border-b border-black/10">
-        <div className="shell py-16 md:py-24">
-          <div className="grid gap-6 md:grid-cols-12 md:items-end">
+      <section id="services" className="scroll-mt-20 border-b border-black/10 md:scroll-mt-24">
+        <div className="shell py-14 md:py-24">
+          <div className="grid gap-5 md:grid-cols-12 md:items-end md:gap-6">
             <div className="md:col-span-7">
               <p className="theme-kicker text-stone">What we do</p>
-              <h2 className="mt-4 font-jost text-[clamp(2.2rem,5vw,4.2rem)] font-light leading-[0.98] tracking-[-0.045em] text-ink">
+              <h2 className="mt-3 font-jost text-[clamp(1.95rem,8.4vw,4.2rem)] font-light leading-[1] tracking-[-0.045em] text-ink md:mt-4 md:leading-[0.98]">
                 Four ways we make the search{" "}
                 <span className="serif-accent font-normal">less noisy.</span>
               </h2>
             </div>
-            <p className="font-jost text-sm leading-relaxed text-ink/60 md:col-span-5 md:pb-2">
+            <p className="font-jost text-[0.95rem] leading-relaxed text-ink/60 md:col-span-5 md:pb-2 md:text-sm">
               KD Sure is a property advisory platform, not a developer. Every tool on this site
               exists to make a real conversation with the team more useful.
             </p>
           </div>
 
-          <div className="mt-12 border-t border-black/12">
+          <div className="mt-9 border-t border-black/12 md:mt-12">
             {services.map((service) => (
               <Link
                 key={service.n}
@@ -219,16 +219,16 @@ export default function AboutPage() {
       </section>
 
       {/* Approach */}
-      <section id="approach" className="scroll-mt-24 border-b border-black/10">
-        <div className="shell py-16 md:py-24">
-          <div className="grid gap-10 lg:grid-cols-12 lg:gap-12">
+      <section id="approach" className="scroll-mt-20 border-b border-black/10 md:scroll-mt-24">
+        <div className="shell py-14 md:py-24">
+          <div className="grid gap-8 lg:grid-cols-12 lg:gap-12">
             <div className="lg:col-span-5">
               <p className="theme-kicker text-stone">How we built it</p>
-              <h2 className="mt-4 font-jost text-[clamp(2.2rem,4.6vw,3.9rem)] font-light leading-[0.98] tracking-[-0.045em] text-ink">
+              <h2 className="mt-3 font-jost text-[clamp(1.95rem,8.4vw,3.9rem)] font-light leading-[1] tracking-[-0.045em] text-ink md:mt-4 md:leading-[0.98]">
                 A tool for the search,{" "}
                 <span className="serif-accent font-normal">a person for the decision.</span>
               </h2>
-              <div className="mt-6 max-w-lg space-y-4 font-jost text-[1.02rem] leading-relaxed text-ink/70">
+              <div className="mt-5 max-w-lg space-y-4 font-jost text-[0.98rem] leading-relaxed text-ink/70 md:mt-6 md:text-[1.02rem]">
                 <p>
                   The public KD Sure website lists {projects.length} apartment projects, with
                   published prices, sizes, configurations, possession dates and {brochures} linked
@@ -304,15 +304,15 @@ export default function AboutPage() {
       </section>
 
       {/* Limits */}
-      <section id="limits" className="scroll-mt-24 border-b border-black/10">
-        <div className="shell grid gap-10 py-16 md:py-24 lg:grid-cols-12">
+      <section id="limits" className="scroll-mt-20 border-b border-black/10 md:scroll-mt-24">
+        <div className="shell grid gap-8 py-14 md:py-24 lg:grid-cols-12 lg:gap-10">
           <div className="lg:col-span-4">
             <div className="lg:sticky lg:top-28">
               <p className="theme-kicker text-stone">Straight answers</p>
-              <h2 className="mt-4 font-jost text-[clamp(2.3rem,4.6vw,4rem)] font-light leading-[0.95] tracking-[-0.05em] text-ink">
+              <h2 className="mt-3 font-jost text-[clamp(2rem,8.8vw,4rem)] font-light leading-[0.98] tracking-[-0.05em] text-ink md:mt-4 md:leading-[0.95]">
                 What we <span className="serif-accent font-normal">won&apos;t</span> do.
               </h2>
-              <p className="mt-5 max-w-sm font-jost text-[1.02rem] leading-relaxed text-ink/65">
+              <p className="mt-4 max-w-sm font-jost text-[0.98rem] leading-relaxed text-ink/65 md:mt-5 md:text-[1.02rem]">
                 A useful property site earns trust by being clear about its limits. These are ours.
               </p>
             </div>
@@ -322,7 +322,7 @@ export default function AboutPage() {
               {limits.map(([title, text], index) => (
                 <div
                   key={title}
-                  className="grid grid-cols-[2.75rem_1fr] gap-4 border-b border-black/12 py-6 md:grid-cols-[3.5rem_1fr] md:gap-6 md:py-7"
+                  className="grid grid-cols-[2.75rem_1fr] gap-4 border-b border-black/12 py-5 md:grid-cols-[3.5rem_1fr] md:gap-6 md:py-7"
                 >
                   <span className="font-jost text-xs tracking-[0.22em] text-stone md:pt-1.5">
                     {String(index + 1).padStart(2, "0")}
@@ -331,7 +331,7 @@ export default function AboutPage() {
                     <h3 className="font-jost text-xl font-normal tracking-[-0.02em] text-ink md:text-2xl">
                       {title}
                     </h3>
-                    <p className="mt-2 max-w-2xl font-jost text-[0.98rem] leading-relaxed text-ink/60">
+                    <p className="mt-2 max-w-2xl font-jost text-[0.95rem] leading-relaxed text-ink/60 md:text-[0.98rem]">
                       {text}
                     </p>
                   </div>
@@ -343,26 +343,26 @@ export default function AboutPage() {
       </section>
 
       {/* Contact */}
-      <section id="contact" className="scroll-mt-24">
-        <div className="shell py-20 text-center md:py-28">
+      <section id="contact" className="scroll-mt-20 md:scroll-mt-24">
+        <div className="shell py-16 text-center md:py-28">
           <p className="theme-kicker text-stone">Your next address</p>
-          <h2 className="mx-auto mt-5 max-w-4xl font-jost text-[clamp(2.6rem,6.4vw,5.6rem)] font-[300] leading-[0.94] tracking-[-0.05em] text-ink">
+          <h2 className="mx-auto mt-4 max-w-4xl font-jost text-[clamp(2.15rem,9.6vw,5.6rem)] font-[300] leading-[0.98] tracking-[-0.05em] text-ink md:mt-5 md:leading-[0.94]">
             Let&apos;s read your skyline{" "}
             <span className="serif-accent font-normal">together.</span>
           </h2>
-          <p className="mx-auto mt-6 max-w-xl font-jost text-[1.05rem] leading-relaxed text-ink/65">
+          <p className="mx-auto mt-5 max-w-xl font-jost text-[0.98rem] leading-relaxed text-ink/65 md:mt-6 md:text-[1.05rem]">
             Skip the tools and talk to a person, or start with the Fit Finder and bring us your
             shortlist.
           </p>
-          <div className="mt-9 flex flex-col items-center justify-center gap-4 sm:flex-row">
-            <Link href="/find" className="bracket-btn px-7 py-4 text-sm">
+          <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row sm:gap-4 md:mt-9">
+            <Link href="/find" className="bracket-btn w-full px-7 py-4 text-sm sm:w-auto">
               Find my fit <ArrowRight className="ml-2 size-4" aria-hidden="true" />
             </Link>
             <a
               href={whatsappHref("Hi KD Sure, I'd like to understand how you can help with my property search.")}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center gap-2 rounded-full bg-ink px-7 py-4 font-jost text-sm font-medium text-white transition-colors hover:bg-[#26251f]"
+              className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-ink px-7 py-4 font-jost text-sm font-medium text-white transition-colors hover:bg-[#26251f] sm:w-auto"
             >
               <MessageCircle className="size-4" aria-hidden="true" /> Talk on WhatsApp
             </a>

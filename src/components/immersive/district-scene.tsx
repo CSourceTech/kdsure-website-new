@@ -316,10 +316,12 @@ function CameraRig({
 }) {
   const size = useThree((state) => state.size);
   const aspect = size.width / Math.max(1, size.height);
-  const fitZ = Math.min(
-    72,
-    Math.max(24, 15.2 / (Math.tan((38 * Math.PI) / 360) * Math.max(0.3, aspect))),
-  );
+  // On portrait screens, frame the central cluster as a tall skyline instead of
+  // pulling the camera far back to fit every tower in a narrow strip.
+  const fitZ =
+    aspect < 1
+      ? 45
+      : Math.min(72, Math.max(24, 16.2 / (Math.tan((38 * Math.PI) / 360) * Math.max(0.3, aspect))));
   useFrame(({ camera, pointer, clock }, delta) => {
     const k = 1 - Math.exp(-delta * 2.2);
     const drift = reducedMotion ? 0 : Math.sin(clock.elapsedTime * 0.075) * 0.9;

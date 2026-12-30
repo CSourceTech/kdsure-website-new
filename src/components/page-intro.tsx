@@ -12,7 +12,7 @@ export function PageIntro({
   children?: ReactNode;
 }) {
   return (
-    <section className="sky-grid relative overflow-hidden border-b border-line bg-[linear-gradient(180deg,#e3f5ff_0%,#f6fbff_100%)] pb-14 pt-32 md:pb-20 md:pt-40">
+    <section className="sky-grid relative overflow-hidden border-b border-line bg-[linear-gradient(180deg,#e3f5ff_0%,#f6fbff_100%)] pb-12 pt-10 md:pb-20 md:pt-16">
       <div className="pointer-events-none absolute -right-24 top-16 size-[26rem] rounded-full bg-sky-200/55 blur-3xl" />
       <div className="shell relative">
         <p className="label-mono flex items-center gap-3 text-azure-deep">
@@ -20,8 +20,8 @@ export function PageIntro({
           {eyebrow}
         </p>
         <h1 className="display-lg mt-5 max-w-4xl">{title}</h1>
-        {lead ? <p className="mt-6 max-w-2xl text-lg leading-relaxed text-muted">{lead}</p> : null}
-        {children ? <div className="mt-8">{children}</div> : null}
+        {lead ? <p className="mt-5 max-w-2xl text-base leading-relaxed text-muted md:mt-6 md:text-lg">{lead}</p> : null}
+        {children ? <div className="mt-7 md:mt-8">{children}</div> : null}
       </div>
     </section>
   );

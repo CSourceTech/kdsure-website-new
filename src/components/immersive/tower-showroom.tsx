@@ -64,7 +64,7 @@ export function TowerShowroom({
 
         <div className="relative grid lg:grid-cols-[minmax(0,1fr)_17.5rem]">
           {/* Scene */}
-          <div className="relative h-[32rem] sm:h-[36rem] md:h-[41rem] lg:h-[44rem]">
+          <div className="relative h-[34rem] sm:h-[38rem] md:h-[42rem] lg:h-[44rem]">
             <div className="absolute inset-0">
               <ShowroomScene
                 activeFloor={floorIndex}
@@ -77,44 +77,44 @@ export function TowerShowroom({
             <div className="pointer-events-none absolute inset-x-0 top-0 z-[5] h-64 bg-gradient-to-b from-[#070706] via-[#070706]/70 to-transparent" />
 
             {/* Top overlay */}
-            <div className="pointer-events-none absolute inset-x-0 top-0 z-10 flex flex-col gap-4 p-5 md:flex-row md:items-start md:justify-between md:p-8">
+            <div className="pointer-events-none absolute inset-x-0 top-0 z-10 flex flex-col gap-3 p-4 md:flex-row md:items-start md:justify-between md:gap-4 md:p-8">
               <div>
-                <p className="theme-kicker text-[#e9cfa0]">The residence experience</p>
-                <h3 className="mt-3 max-w-sm font-jost text-[clamp(1.7rem,3vw,2.6rem)] font-light leading-[1.02] tracking-[-0.035em] text-white">
+                <p className="theme-kicker text-[0.62rem] text-[#e9cfa0] md:text-[0.72rem]">The residence experience</p>
+                <h3 className="mt-2 max-w-sm font-jost text-[clamp(1.5rem,5vw,2.6rem)] font-light leading-[1.02] tracking-[-0.035em] text-white md:mt-3">
                   Ten floors of{" "}
                   <span className="serif-accent font-normal text-[#f2ddb8]">quiet luxury.</span>
                 </h3>
-                <p className="mt-2 max-w-xs font-jost text-xs leading-relaxed text-white/55">
+                <p className="mt-2 hidden max-w-xs font-jost text-xs leading-relaxed text-white/55 sm:block">
                   Orbit the cutaway, pick a floor and enter a residence. Selected:{" "}
                   <span className="text-white/85">{floor.name}</span>.
                 </p>
               </div>
-              <span className="inline-flex w-fit items-center gap-2 rounded-full border border-white/15 bg-black/35 px-3.5 py-2 font-jost text-[0.6rem] uppercase tracking-[0.18em] text-white/70 backdrop-blur">
-                <Sparkles className="size-3.5 text-[#e9cfa0]" aria-hidden="true" />
+              <span className="inline-flex w-fit items-center gap-2 rounded-full border border-white/15 bg-black/35 px-3 py-1.5 font-jost text-[0.55rem] uppercase tracking-[0.16em] text-white/70 backdrop-blur md:px-3.5 md:py-2 md:text-[0.6rem] md:tracking-[0.18em]">
+                <Sparkles className="size-3 text-[#e9cfa0] md:size-3.5" aria-hidden="true" />
                 Concept demo · not sanctioned plans
               </span>
             </div>
 
             {/* Bottom overlay */}
-            <div className="pointer-events-none absolute inset-x-0 bottom-0 z-10 flex flex-col gap-4 bg-gradient-to-t from-[#070706] via-[#070706]/70 to-transparent p-5 pt-20 sm:flex-row sm:items-end sm:justify-between md:p-8 md:pt-24">
+            <div className="pointer-events-none absolute inset-x-0 bottom-0 z-10 flex flex-col gap-3 bg-gradient-to-t from-[#070706] via-[#070706]/70 to-transparent p-4 pt-16 sm:flex-row sm:items-end sm:justify-between sm:gap-4 sm:pt-20 md:p-8 md:pt-24">
               <div className="pointer-events-auto">
-                <p className="font-jost text-[0.62rem] uppercase tracking-[0.24em] text-white/45">
+                <p className="font-jost text-[0.58rem] uppercase tracking-[0.22em] text-white/45 md:text-[0.62rem] md:tracking-[0.24em]">
                   Selected floor
                 </p>
-                <p className="mt-1.5 flex flex-wrap items-baseline gap-x-3 gap-y-1">
-                  <span className="font-jost text-3xl font-light tracking-[-0.03em] text-white md:text-4xl">
+                <p className="mt-1 flex flex-wrap items-baseline gap-x-3 gap-y-1 md:mt-1.5">
+                  <span className="font-jost text-2xl font-light tracking-[-0.03em] text-white md:text-4xl">
                     {floor.name}
                   </span>
-                  <span className="font-jost text-xs uppercase tracking-[0.2em] text-[#e9cfa0]">
+                  <span className="font-jost text-[0.65rem] uppercase tracking-[0.16em] text-[#e9cfa0] md:text-xs md:tracking-[0.2em]">
                     {floor.tier} · {floor.primaryConfig}
                   </span>
                 </p>
               </div>
-              <div className="pointer-events-auto flex flex-wrap items-center gap-2.5">
+              <div className="pointer-events-auto grid grid-cols-2 gap-2 sm:flex sm:flex-wrap sm:items-center sm:gap-2.5">
                 <button
                   type="button"
                   onClick={() => setPlanOpen(true)}
-                  className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-black/30 px-5 py-3 font-jost text-sm font-medium text-white backdrop-blur transition-colors hover:border-white hover:bg-white hover:text-ink"
+                  className="inline-flex items-center justify-center gap-2 rounded-full border border-white/25 bg-black/30 px-3 py-2.5 font-jost text-xs font-medium text-white backdrop-blur transition-colors hover:border-white hover:bg-white hover:text-ink sm:px-5 sm:py-3 sm:text-sm"
                 >
                   <Layers className="size-4" aria-hidden="true" />
                   Floor plan
@@ -122,11 +122,11 @@ export function TowerShowroom({
                 <button
                   type="button"
                   onClick={() => openTour("living")}
-                  className="group inline-flex items-center gap-3 rounded-full bg-white py-2 pl-6 pr-2 font-jost text-sm font-medium text-ink transition-colors hover:bg-[#f3ead9]"
+                  className="group inline-flex items-center justify-between gap-2 rounded-full bg-white py-1.5 pl-4 pr-1.5 font-jost text-xs font-medium text-ink transition-colors hover:bg-[#f3ead9] sm:gap-3 sm:py-2 sm:pl-6 sm:pr-2 sm:text-sm"
                 >
                   Enter residence
-                  <span className="grid size-10 place-items-center rounded-full bg-ink text-white transition-transform group-hover:scale-105">
-                    <Play className="ml-0.5 size-4 fill-current" aria-hidden="true" />
+                  <span className="grid size-8 place-items-center rounded-full bg-ink text-white transition-transform group-hover:scale-105 sm:size-10">
+                    <Play className="ml-0.5 size-3.5 fill-current sm:size-4" aria-hidden="true" />
                   </span>
                 </button>
               </div>
@@ -182,9 +182,9 @@ export function TowerShowroom({
         </div>
 
         {/* Quick room entry strip */}
-        <div className="relative flex flex-col gap-3 border-t border-white/10 px-5 py-4 sm:flex-row sm:items-center sm:justify-between md:px-8">
-          <div className="flex flex-wrap items-center gap-2">
-            <span className="font-jost text-[0.6rem] uppercase tracking-[0.2em] text-white/40">
+        <div className="relative flex flex-col gap-3 border-t border-white/10 px-4 py-4 sm:flex-row sm:items-center sm:justify-between md:px-8">
+          <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
+            <span className="font-jost text-[0.58rem] uppercase tracking-[0.18em] text-white/40 sm:text-[0.6rem] sm:tracking-[0.2em]">
               Enter at
             </span>
             {(
@@ -200,7 +200,7 @@ export function TowerShowroom({
                 key={room}
                 type="button"
                 onClick={() => openTour(room)}
-                className="rounded-full border border-white/15 px-3.5 py-1.5 font-jost text-xs text-white/70 transition-colors hover:border-white hover:text-white"
+                className="rounded-full border border-white/15 px-3 py-2 font-jost text-[0.7rem] text-white/70 transition-colors hover:border-white hover:text-white sm:px-3.5 sm:py-1.5 sm:text-xs"
               >
                 {label}
               </button>

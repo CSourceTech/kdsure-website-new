@@ -21,7 +21,7 @@ export default function ExplorePage() {
       />
 
       <section className="shell py-10 md:py-14">
-        <SkylineExplorer projects={projects} mapHeightClass="h-[540px] lg:h-[720px]" />
+        <SkylineExplorer projects={projects} mapHeightClass="h-[420px] sm:h-[540px] lg:h-[720px]" />
         <div className="mt-4 flex flex-col gap-2 text-[0.74rem] text-muted md:flex-row md:items-center md:justify-between">
           <p className="max-w-3xl">
             Pins are approximate sector positions, not survey coordinates. Use the project&apos;s

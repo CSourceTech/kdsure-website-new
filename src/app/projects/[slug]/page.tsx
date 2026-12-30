@@ -73,15 +73,14 @@ export default async function ProjectPage({ params }: Props) {
 
   return (
     <div className="font-jost theme-page bg-[#efebe3] text-ink">
-      {/* Cloud-top hero */}
-      <section className="cloudscape relative isolate overflow-hidden text-white">
-        <ThemeHeader
-          tone="dark"
-          overlay
-          ctaLabel="Book a viewing"
-          ctaHref={whatsappHref(enquiryMessage)}
-        />
+      <ThemeHeader
+        tone="dark"
+        ctaLabel="Book a viewing"
+        ctaHref={whatsappHref(enquiryMessage)}
+      />
 
+      {/* Cloud-top hero */}
+      <section className="cloudscape relative overflow-hidden text-white">
         {/* Soft generated cloud banks */}
         <div className="pointer-events-none absolute inset-0 overflow-hidden">
           <div className="cloud-bank cloud-drift -left-40 bottom-[6%] h-[20rem] w-[34rem] opacity-70 md:h-[26rem] md:w-[44rem]" />
@@ -95,7 +94,7 @@ export default async function ProjectPage({ params }: Props) {
           <div className="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-[#f4f2ee] via-[#f4f2ee]/35 to-transparent" />
         </div>
 
-        <div className="shell relative z-10 grid items-center gap-6 pb-28 pt-24 md:pb-36 md:pt-28 lg:grid-cols-12 lg:gap-2 lg:pb-32 lg:pt-20">
+        <div className="shell relative z-10 grid items-center gap-5 pb-20 pt-6 md:gap-6 md:pb-28 md:pt-10 lg:grid-cols-12 lg:gap-2 lg:pb-28 lg:pt-10">
           <div className="theme-rise lg:col-span-7">
             <nav
               className="flex flex-wrap items-center gap-2 font-jost text-[0.68rem] uppercase tracking-[0.2em] text-white/70"
@@ -111,56 +110,56 @@ export default async function ProjectPage({ params }: Props) {
               <span className="text-white/90">{project.sector}</span>
             </nav>
 
-            <div className="mt-8 flex flex-wrap items-center gap-2.5">
+            <div className="mt-5 flex flex-wrap items-center gap-2 md:mt-8 md:gap-2.5">
               {project.featuredOrder < 99 ? (
-                <span className="inline-flex items-center gap-1.5 rounded-full border border-white/30 bg-white/15 px-3.5 py-1.5 font-jost text-[0.62rem] uppercase tracking-[0.18em] text-white backdrop-blur">
+                <span className="inline-flex items-center gap-1.5 rounded-full border border-white/30 bg-white/15 px-3 py-1.5 font-jost text-[0.58rem] uppercase tracking-[0.16em] text-white backdrop-blur md:text-[0.62rem] md:tracking-[0.18em]">
                   <Sparkles className="size-3 text-[#ffe4b8]" aria-hidden="true" />
                   KD Sure spotlight
                 </span>
               ) : null}
-              <span className="rounded-full border border-white/25 bg-black/15 px-3.5 py-1.5 font-jost text-[0.62rem] uppercase tracking-[0.18em] text-white/85 backdrop-blur">
+              <span className="rounded-full border border-white/25 bg-black/15 px-3 py-1.5 font-jost text-[0.58rem] uppercase tracking-[0.16em] text-white/85 backdrop-blur md:px-3.5 md:text-[0.62rem] md:tracking-[0.18em]">
                 {project.publishedPossession}
               </span>
-              <span className="rounded-full border border-white/25 bg-black/15 px-3.5 py-1.5 font-jost text-[0.62rem] uppercase tracking-[0.18em] text-white/85 backdrop-blur">
+              <span className="rounded-full border border-white/25 bg-black/15 px-3 py-1.5 font-jost text-[0.58rem] uppercase tracking-[0.16em] text-white/85 backdrop-blur md:px-3.5 md:text-[0.62rem] md:tracking-[0.18em]">
                 {project.sector}
               </span>
             </div>
 
-            <h1 className="mt-6 max-w-3xl font-jost text-[clamp(2.7rem,7.4vw,6.4rem)] font-[300] leading-[0.9] tracking-[-0.055em] text-white drop-shadow-[0_18px_40px_rgba(10,20,34,0.35)]">
+            <h1 className="mt-5 max-w-3xl font-jost text-[clamp(2.4rem,11vw,6.4rem)] font-[300] leading-[0.92] tracking-[-0.05em] text-white drop-shadow-[0_18px_40px_rgba(10,20,34,0.35)] md:mt-6 md:leading-[0.9] md:tracking-[-0.055em]">
               {project.name}
             </h1>
-            <p className="serif-accent mt-3 text-[clamp(1.35rem,2.8vw,2.3rem)] leading-tight text-[#fff6e8]">
+            <p className="serif-accent mt-2 text-[clamp(1.2rem,5.2vw,2.3rem)] leading-tight text-[#fff6e8] md:mt-3 md:text-[clamp(1.35rem,2.8vw,2.3rem)]">
               {project.publishedConfig} residences in {project.sector}.
             </p>
 
-            <p className="mt-6 flex max-w-xl items-start gap-2.5 font-jost text-[0.95rem] leading-relaxed text-white/82">
+            <p className="mt-4 flex max-w-xl items-start gap-2.5 font-jost text-[0.88rem] leading-relaxed text-white/82 md:mt-6 md:text-[0.95rem]">
               <MapPin className="mt-1 size-4 shrink-0 text-[#ffe4b8]" aria-hidden="true" />
               {project.fullLocation}
             </p>
-            <p className="mt-4 max-w-xl font-jost text-[1.02rem] leading-relaxed text-white/75">
+            <p className="mt-3 max-w-xl font-jost text-[0.95rem] leading-relaxed text-white/75 md:mt-4 md:text-[1.02rem]">
               {copy.lead}
             </p>
 
-            <div className="mt-7 flex flex-wrap gap-2">
-              <span className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/12 px-4 py-2 font-jost text-xs text-white backdrop-blur">
+            <div className="mt-5 flex flex-wrap gap-1.5 md:mt-7 md:gap-2">
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-white/25 bg-white/12 px-3 py-1.5 font-jost text-[0.7rem] text-white backdrop-blur md:gap-2 md:px-4 md:py-2 md:text-xs">
                 <BedDouble className="size-3.5 text-[#ffe4b8]" aria-hidden="true" />
                 {project.publishedConfig}
               </span>
-              <span className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/12 px-4 py-2 font-jost text-xs text-white backdrop-blur">
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-white/25 bg-white/12 px-3 py-1.5 font-jost text-[0.7rem] text-white backdrop-blur md:gap-2 md:px-4 md:py-2 md:text-xs">
                 <Ruler className="size-3.5 text-[#ffe4b8]" aria-hidden="true" />
                 {project.publishedArea}
               </span>
-              <span className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/12 px-4 py-2 font-jost text-xs text-white backdrop-blur">
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-white/25 bg-white/12 px-3 py-1.5 font-jost text-[0.7rem] text-white backdrop-blur md:gap-2 md:px-4 md:py-2 md:text-xs">
                 <IndianRupee className="size-3.5 text-[#ffe4b8]" aria-hidden="true" />
                 {project.publishedPrice}
               </span>
-              <span className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/12 px-4 py-2 font-jost text-xs text-white backdrop-blur">
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-white/25 bg-white/12 px-3 py-1.5 font-jost text-[0.7rem] text-white backdrop-blur md:gap-2 md:px-4 md:py-2 md:text-xs">
                 <CalendarClock className="size-3.5 text-[#ffe4b8]" aria-hidden="true" />
                 {project.publishedPossession}
               </span>
             </div>
 
-            <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:items-center">
+            <div className="mt-6 flex flex-col gap-2.5 sm:flex-row sm:items-center md:mt-9 md:gap-3">
               <Link
                 href="#experience"
                 className="group inline-flex items-center justify-center gap-3 rounded-full bg-white py-2.5 pl-6 pr-2.5 font-jost text-sm font-medium text-ink shadow-[0_24px_60px_-28px_rgba(0,0,0,0.55)] transition-colors hover:bg-[#fff5e4]"
@@ -174,7 +173,7 @@ export default async function ProjectPage({ params }: Props) {
                 href={whatsappHref(enquiryMessage)}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex items-center justify-center gap-2 rounded-full border border-white/45 bg-white/10 px-6 py-3.5 font-jost text-sm font-medium text-white backdrop-blur transition-colors hover:border-white hover:bg-white/20"
+                className="inline-flex items-center justify-center gap-2 rounded-full border border-white/45 bg-white/10 px-6 py-3 font-jost text-sm font-medium text-white backdrop-blur transition-colors hover:border-white hover:bg-white/20 md:py-3.5"
               >
                 <MessageCircle className="size-4" aria-hidden="true" />
                 Book a viewing
@@ -182,9 +181,12 @@ export default async function ProjectPage({ params }: Props) {
             </div>
           </div>
 
-          <div className="theme-rise relative h-[22rem] sm:h-[27rem] lg:col-span-5 lg:h-[42rem]" style={{ animationDelay: "160ms" }}>
+          <div
+            className="theme-rise relative h-[19rem] sm:h-[26rem] lg:col-span-5 lg:h-[42rem]"
+            style={{ animationDelay: "160ms" }}
+          >
             <CloudTower seed={project.id} />
-            <div className="pointer-events-none absolute inset-x-8 bottom-8 mx-auto flex max-w-xs items-center justify-between gap-3 rounded-full border border-white/25 bg-[#1a2838]/35 px-4 py-2 font-jost text-[0.6rem] uppercase tracking-[0.2em] text-white/85 backdrop-blur-md">
+            <div className="pointer-events-none absolute inset-x-6 bottom-4 mx-auto flex max-w-xs items-center justify-between gap-3 rounded-full border border-white/25 bg-[#1a2838]/35 px-3.5 py-1.5 font-jost text-[0.55rem] uppercase tracking-[0.18em] text-white/85 backdrop-blur-md md:inset-x-8 md:bottom-8 md:px-4 md:py-2 md:text-[0.6rem] md:tracking-[0.2em]">
               <span>Concept tower</span>
               <span className="h-px flex-1 bg-white/25" />
               <span>{floors.length} levels shown</span>
@@ -203,9 +205,9 @@ export default async function ProjectPage({ params }: Props) {
       </section>
 
       {/* Snapshot facts */}
-      <section id="facts" className="relative scroll-mt-20 bg-[#f4f2ee]">
+      <section id="facts" className="relative scroll-mt-16 bg-[#f4f2ee] md:scroll-mt-20">
         <div className="shell">
-          <div className="grid grid-cols-2 gap-x-8 gap-y-8 border-b border-black/10 py-10 md:grid-cols-4 md:py-12">
+          <div className="grid grid-cols-2 gap-x-6 gap-y-7 border-b border-black/10 py-8 md:grid-cols-4 md:gap-x-8 md:gap-y-8 md:py-12">
             {[
               ["Published rate", project.publishedPrice],
               ["Sizes", project.publishedArea],
@@ -231,7 +233,7 @@ export default async function ProjectPage({ params }: Props) {
       </section>
 
       {/* Interactive showroom */}
-      <section className="bg-[#f4f2ee] pb-16 md:pb-24">
+      <section className="bg-[#f4f2ee] pb-14 md:pb-24">
         <div className="shell">
           <div className="mb-8 grid gap-5 md:grid-cols-12 md:items-end">
             <div className="md:col-span-8">
@@ -252,7 +254,7 @@ export default async function ProjectPage({ params }: Props) {
       </section>
 
       {/* Editorial: the residence + gallery + sticky enquiry */}
-      <section className="border-t border-black/5 bg-[#fbfaf8] py-16 md:py-24">
+      <section className="border-t border-black/5 bg-[#fbfaf8] py-14 md:py-24">
         <div className="shell grid gap-12 lg:grid-cols-12 lg:gap-10">
           <div className="lg:col-span-8">
             <p className="theme-kicker text-stone">The residence</p>
@@ -441,7 +443,7 @@ export default async function ProjectPage({ params }: Props) {
       </section>
 
       {/* Location */}
-      <section className="bg-[#fbfaf8] pb-16 md:pb-24">
+      <section className="bg-[#fbfaf8] pb-14 md:pb-24">
         <div className="shell">
           <div className="relative overflow-hidden rounded-[1.75rem] bg-[linear-gradient(135deg,#cbddea_0%,#e6edf1_46%,#f7efe2_100%)] p-7 md:p-12">
             <div className="cloud-bank soft -right-16 -top-24 h-72 w-[28rem] opacity-80" />
@@ -485,7 +487,7 @@ export default async function ProjectPage({ params }: Props) {
       </section>
 
       {/* Related */}
-      <section className="bg-[#efebe3] py-16 md:py-24">
+      <section className="bg-[#efebe3] py-14 md:py-24">
         <div className="shell">
           <div className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
             <div>
