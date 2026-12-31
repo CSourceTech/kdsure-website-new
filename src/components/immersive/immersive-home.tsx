@@ -16,8 +16,6 @@ import {
   MapPin,
   Play,
   Ruler,
-  MessageSquare,
-  Phone,
 } from "lucide-react";
 import {
   getDistrictProjects,
@@ -27,6 +25,7 @@ import {
 import { projects, sectors, type KdProject } from "@/data/projects";
 import { projectEnquiryMessage, whatsappHref } from "@/lib/contact";
 import { ThemeHeader } from "@/components/immersive/theme-header";
+import { Reveal } from "@/components/reveal";
 
 const DistrictScene = dynamic(() => import("@/components/immersive/district-scene"), {
   ssr: false,
@@ -53,7 +52,7 @@ function SpotlightCard({ project }: { project: KdProject }) {
   return (
     <section className="theme-porcelain py-16 md:py-24">
       <div className="shell grid items-center gap-10 lg:grid-cols-12">
-        <div className="lg:col-span-7">
+        <Reveal className="lg:col-span-7">
           <Link
             href={`/projects/${project.slug}`}
             className="group relative block aspect-[4/3] overflow-hidden rounded-[1.25rem] bg-[#d9e2ec] md:rounded-[1.75rem]"
@@ -69,8 +68,8 @@ function SpotlightCard({ project }: { project: KdProject }) {
               Spotlight residence
             </span>
           </Link>
-        </div>
-        <div className="lg:col-span-5 lg:pl-4">
+        </Reveal>
+        <Reveal className="lg:col-span-5 lg:pl-4" delay={120}>
           <p className="theme-kicker text-stone">The featured address</p>
           <h2 className="mt-4 font-jost text-4xl font-light leading-[1.05] tracking-[-0.03em] text-ink md:text-5xl">
             {project.name}
@@ -106,7 +105,7 @@ function SpotlightCard({ project }: { project: KdProject }) {
               Request a viewing
             </a>
           </div>
-        </div>
+        </Reveal>
       </div>
     </section>
   );
@@ -152,9 +151,14 @@ function CollectionGrid() {
         </div>
       </div>
 
-      <div className="mt-8 grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
-        {visible.map((project) => (
-          <Link key={project.slug} href={`/projects/${project.slug}`} className="group block">
+      <div key={`${sector}-${showAll}`} className="mt-8 grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
+        {visible.map((project, index) => (
+          <Link
+            key={project.slug}
+            href={`/projects/${project.slug}`}
+            className="group block card-rise"
+            style={{ animationDelay: `${Math.min(index, 9) * 45}ms` }}
+          >
             <div className="relative aspect-[4/3] overflow-hidden rounded-[1.1rem] bg-[#dfe7ee]">
               <Image
                 src={project.images[0]}
@@ -218,12 +222,15 @@ export default function ImmersiveHome() {
       {/* Caldwell-style editorial hero with a multi-building 3D skyline rising into it */}
       <section className="sky-band relative overflow-hidden pb-0">
         <div className="shell relative z-10 pt-4 md:pt-7">
-          <p className="theme-kicker text-center text-[0.62rem] text-white/90 md:text-[0.72rem]">
+          <p className="theme-kicker theme-rise text-center text-[0.62rem] text-white/90 md:text-[0.72rem]">
             KD Sure — Residences &amp; property advisory across Noida
           </p>
 
           <div className="relative mt-4 bg-[#fbfbfa] px-5 pb-6 pt-8 md:mt-6 md:px-10 md:pb-6 md:pt-16">
-            <div className="pointer-events-none mx-auto max-w-6xl text-center">
+            <div
+              className="theme-rise pointer-events-none mx-auto max-w-6xl text-center"
+              style={{ animationDelay: "80ms" }}
+            >
               <h1 className="font-jost text-[clamp(2.35rem,10.8vw,6.8rem)] font-[350] leading-[0.96] tracking-[-0.05em] text-ink">
                 Exceptional <span className="serif-accent font-normal tracking-[-0.02em]">spaces,</span>
                 <br />
@@ -231,7 +238,10 @@ export default function ImmersiveHome() {
               </h1>
             </div>
 
-            <div className="relative z-30 mt-5 grid gap-6 md:mt-12 md:grid-cols-12 md:items-end">
+            <div
+              className="theme-rise relative z-30 mt-5 grid gap-6 md:mt-12 md:grid-cols-12 md:items-end"
+              style={{ animationDelay: "180ms" }}
+            >
               <div className="md:col-span-5">
                 <p className="max-w-sm font-jost text-[0.98rem] leading-relaxed text-ink/70 md:text-[1.05rem]">
                   High-rise residences, penthouses and new addresses across Noida and Greater Noida
@@ -391,12 +401,12 @@ export default function ImmersiveHome() {
           </div>
 
           <div className="mt-10 grid gap-6 md:grid-cols-3">
-            {newAddresses.map((project) => (
-              <Link
-                key={project.slug}
-                href={`/projects/${project.slug}`}
-                className="group overflow-hidden rounded-[1.25rem] border border-black/5 bg-white transition-shadow duration-300 hover:shadow-[0_28px_70px_-40px_rgba(13,13,13,0.35)]"
-              >
+            {newAddresses.map((project, index) => (
+              <Reveal key={project.slug} delay={index * 90}>
+                <Link
+                  href={`/projects/${project.slug}`}
+                  className="group block overflow-hidden rounded-[1.25rem] border border-black/5 bg-white transition-shadow duration-300 hover:shadow-[0_28px_70px_-40px_rgba(13,13,13,0.35)]"
+                >
                 <div className="relative aspect-[4/3] overflow-hidden bg-[#dfe7ee]">
                   <Image
                     src={project.images[0]}
@@ -421,7 +431,8 @@ export default function ImmersiveHome() {
                     <p className="mt-1 text-xs text-stone">{project.publishedConfig}</p>
                   </div>
                 </div>
-              </Link>
+                </Link>
+              </Reveal>
             ))}
           </div>
         </div>
@@ -430,12 +441,12 @@ export default function ImmersiveHome() {
       {/* Principles */}
       <section className="bg-white py-20 md:py-28">
         <div className="shell">
-          <div className="max-w-3xl">
+          <Reveal className="max-w-3xl">
             <p className="theme-kicker text-stone">The KD Sure approach</p>
             <h2 className="mt-4 font-jost text-4xl font-light leading-[1.05] tracking-[-0.035em] text-ink md:text-5xl">
               We present homes the way architects imagine them.
             </h2>
-          </div>
+          </Reveal>
           <div className="mt-12 grid border-t border-black/10 md:grid-cols-3">
             {[
               {
@@ -453,14 +464,18 @@ export default function ImmersiveHome() {
                 title: "People before paperwork",
                 text: "A real conversation, a site visit and better questions before you commit. We tell you what is verified and what is still to confirm.",
               },
-            ].map((item) => (
-              <div key={item.n} className="border-b border-black/10 py-8 md:border-b-0 md:border-r md:px-8 md:first:pl-0 md:last:border-r-0 md:last:pr-0">
+            ].map((item, index) => (
+              <Reveal
+                key={item.n}
+                delay={index * 110}
+                className="border-b border-black/10 py-8 md:border-b-0 md:border-r md:px-8 md:first:pl-0 md:last:border-r-0 md:last:pr-0"
+              >
                 <p className="theme-kicker text-stone">{item.n}</p>
                 <h3 className="mt-5 font-jost text-2xl font-light leading-tight tracking-[-0.025em] text-ink">
                   {item.title}
                 </h3>
                 <p className="mt-3 font-jost text-[1rem] leading-relaxed text-ink/65">{item.text}</p>
-              </div>
+              </Reveal>
             ))}
           </div>
         </div>
@@ -476,12 +491,12 @@ export default function ImmersiveHome() {
       {/* Tools */}
       <section className="theme-porcelain py-20 md:py-28">
         <div className="shell">
-          <div className="max-w-2xl">
+          <Reveal className="max-w-2xl">
             <p className="theme-kicker text-stone">Beyond the brochure</p>
             <h2 className="mt-4 font-jost text-4xl font-light leading-[1.05] tracking-[-0.035em] text-ink md:text-5xl">
               Tools that make the next step clearer.
             </h2>
-          </div>
+          </Reveal>
           <div className="mt-10 grid gap-4 md:grid-cols-3">
             {[
               {
@@ -505,58 +520,36 @@ export default function ImmersiveHome() {
                 href: "/explore",
                 cta: "Open the map",
               },
-            ].map((tool) => {
+            ].map((tool, index) => {
               const Icon = tool.icon;
               return (
-                <Link
-                  key={tool.title}
-                  href={tool.href}
-                  className="group flex flex-col rounded-[1.25rem] border border-black/8 bg-white p-6 transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_28px_60px_-38px_rgba(13,13,13,0.35)] md:p-7"
-                >
-                  <div className="flex items-center justify-between">
-                    <span className="grid size-11 place-items-center rounded-full bg-ink text-white">
-                      <Icon className="size-4.5" />
+                <Reveal key={tool.title} delay={index * 100} className="h-full">
+                  <Link
+                    href={tool.href}
+                    className="group flex h-full flex-col rounded-[1.25rem] border border-black/8 bg-white p-6 transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_28px_60px_-38px_rgba(13,13,13,0.35)] md:p-7"
+                  >
+                    <div className="flex items-center justify-between">
+                      <span className="grid size-11 place-items-center rounded-full bg-ink text-white">
+                        <Icon className="size-4.5" />
+                      </span>
+                      <ArrowUpRight className="size-4 text-ink/40 transition-colors group-hover:text-ink" />
+                    </div>
+                    <h3 className="mt-7 font-jost text-2xl font-light tracking-[-0.025em] text-ink">{tool.title}</h3>
+                    <p className="mt-2 font-jost text-[0.95rem] leading-relaxed text-ink/60">{tool.text}</p>
+                    <span className="mt-6 inline-flex items-center gap-2 font-jost text-sm font-medium text-ink">
+                      {tool.cta} <ArrowRight className="size-3.5" />
                     </span>
-                    <ArrowUpRight className="size-4 text-ink/40 transition-colors group-hover:text-ink" />
-                  </div>
-                  <h3 className="mt-7 font-jost text-2xl font-light tracking-[-0.025em] text-ink">{tool.title}</h3>
-                  <p className="mt-2 font-jost text-[0.95rem] leading-relaxed text-ink/60">{tool.text}</p>
-                  <span className="mt-6 inline-flex items-center gap-2 font-jost text-sm font-medium text-ink">
-                    {tool.cta} <ArrowRight className="size-3.5" />
-                  </span>
-                </Link>
+                  </Link>
+                </Reveal>
               );
             })}
           </div>
         </div>
       </section>
 
-      {/* Floating action buttons - mobile-first, stable positioning */}
-      <div className="fixed bottom-4 right-4 flex flex-col gap-2 md:flex-row md:gap-3 z-50">
-        {/* WhatsApp floating button */}
-        <a
-          href="https://wa.me/919540066755?text=Hi%20KD%20Sure%2C%20I'd%20like%20to%20explore%20residences."
-          target="_blank"
-          rel="noreferrer"
-          className="group rounded-full bg-white/90 backdrop-blur p-3 md:p-4 border border-white/10 shadow-sm hover:shadow-[0_12px_24px_-4px_rgba(0,0,0,0.3)] transition-all duration-200 flex items-center justify-center w-12 h-12 flex-shrink-0"
-          aria-label="WhatsApp KD Sure"
-        >
-          <Phone className="size-5" />
-        </a>
-
-        {/* AI Property Advisor floating button */}
-        <a
-          href="/contact"
-          className="group rounded-full bg-white/90 backdrop-blur p-3 md:p-4 border border-white/10 shadow-sm hover:shadow-[0_12px_24px_-4px_rgba(0,0,0,0.3)] transition-all duration-200 flex items-center justify-center w-12 h-12 flex-shrink-0"
-          aria-label="Property AI Advisor"
-        >
-          <MessageSquare className="size-5" />
-        </a>
-      </div>
-
       {/* Closing */}
       <section className="bg-ink px-5 py-16 text-center text-white md:py-28">
-        <div className="mx-auto max-w-3xl">
+        <Reveal className="mx-auto max-w-3xl">
           <p className="theme-kicker text-white/55">Your next address</p>
           <h2 className="mt-5 font-jost text-4xl font-light leading-[1.04] tracking-[-0.04em] text-white md:text-6xl">
             Find the tower that <span className="serif-accent font-normal">feels like yours.</span>
@@ -576,7 +569,7 @@ export default function ImmersiveHome() {
               Talk to KD Sure
             </Link>
           </div>
-        </div>
+        </Reveal>
       </section>
     </div>
   );

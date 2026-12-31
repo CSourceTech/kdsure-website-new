@@ -4,6 +4,7 @@ import Link from "next/link";
 import { ArrowRight, ArrowUpRight, Check, MessageCircle, Phone } from "lucide-react";
 import { ThemeHeader } from "@/components/immersive/theme-header";
 import { DotNav } from "@/components/immersive/dot-nav";
+import { Reveal } from "@/components/reveal";
 import { getDistrictProjects } from "@/data/showcase";
 import { projects, sectors } from "@/data/projects";
 import { contact, mailHref, telHref, whatsappHref } from "@/lib/contact";
@@ -99,7 +100,7 @@ export default function AboutPage() {
       {/* Hero */}
       <section id="about" className="relative scroll-mt-20 border-b border-black/10 md:scroll-mt-24">
         <div className="shell grid gap-10 pb-12 pt-8 md:gap-12 md:pb-24 md:pt-20 lg:grid-cols-12">
-          <div className="lg:col-span-9">
+          <Reveal className="lg:col-span-9">
             <p className="theme-kicker text-stone">About KD Sure</p>
             <h1 className="mt-4 max-w-5xl font-jost text-[clamp(2.35rem,11vw,7.6rem)] font-[300] leading-[0.94] tracking-[-0.05em] text-ink md:mt-6 md:leading-[0.9] md:tracking-[-0.055em]">
               A clearer way to read the{" "}
@@ -125,7 +126,7 @@ export default function AboutPage() {
                 <MessageCircle className="size-4" aria-hidden="true" /> Talk to KD Sure
               </a>
             </div>
-          </div>
+          </Reveal>
 
           <div className="hidden lg:col-span-3 lg:flex lg:flex-col lg:justify-end">
             <p className="theme-kicker text-stone">On this page</p>
@@ -159,15 +160,15 @@ export default function AboutPage() {
               [String(sectors.length), "Sectors in the collection"],
               [String(brochures), "Developer brochures linked"],
               ["5", "Questions in Fit Finder"],
-            ].map(([value, label]) => (
-              <div key={label}>
+            ].map(([value, label], index) => (
+              <Reveal key={label} delay={index * 80}>
                 <p className="font-jost text-[clamp(2.4rem,4.6vw,3.8rem)] font-light leading-none tracking-[-0.05em] text-ink">
                   {value}
                 </p>
                 <p className="mt-3 font-jost text-xs uppercase tracking-[0.18em] text-stone">
                   {label}
                 </p>
-              </div>
+              </Reveal>
             ))}
           </div>
         </div>
@@ -176,7 +177,7 @@ export default function AboutPage() {
       {/* Services */}
       <section id="services" className="scroll-mt-20 border-b border-black/10 md:scroll-mt-24">
         <div className="shell py-14 md:py-24">
-          <div className="grid gap-5 md:grid-cols-12 md:items-end md:gap-6">
+          <Reveal className="grid gap-5 md:grid-cols-12 md:items-end md:gap-6">
             <div className="md:col-span-7">
               <p className="theme-kicker text-stone">What we do</p>
               <h2 className="mt-3 font-jost text-[clamp(1.95rem,8.4vw,4.2rem)] font-light leading-[1] tracking-[-0.045em] text-ink md:mt-4 md:leading-[0.98]">
@@ -188,15 +189,15 @@ export default function AboutPage() {
               KD Sure is a property advisory platform, not a developer. Every tool on this site
               exists to make a real conversation with the team more useful.
             </p>
-          </div>
+          </Reveal>
 
           <div className="mt-9 border-t border-black/12 md:mt-12">
-            {services.map((service) => (
-              <Link
-                key={service.n}
-                href={service.href}
-                className="group grid gap-4 border-b border-black/12 py-8 transition-colors hover:bg-white/70 md:grid-cols-12 md:gap-6 md:py-10"
-              >
+            {services.map((service, index) => (
+              <Reveal key={service.n} delay={index * 80}>
+                <Link
+                  href={service.href}
+                  className="group grid gap-4 border-b border-black/12 py-8 transition-colors hover:bg-white/70 md:grid-cols-12 md:gap-6 md:py-10"
+                >
                 <span className="font-jost text-xs tracking-[0.24em] text-stone md:col-span-1 md:pt-2">
                   {service.n}
                 </span>
@@ -212,7 +213,8 @@ export default function AboutPage() {
                     <ArrowUpRight className="size-3.5" aria-hidden="true" />
                   </span>
                 </span>
-              </Link>
+                </Link>
+              </Reveal>
             ))}
           </div>
         </div>
@@ -222,7 +224,7 @@ export default function AboutPage() {
       <section id="approach" className="scroll-mt-20 border-b border-black/10 md:scroll-mt-24">
         <div className="shell py-14 md:py-24">
           <div className="grid gap-8 lg:grid-cols-12 lg:gap-12">
-            <div className="lg:col-span-5">
+            <Reveal className="lg:col-span-5">
               <p className="theme-kicker text-stone">How we built it</p>
               <h2 className="mt-3 font-jost text-[clamp(1.95rem,8.4vw,3.9rem)] font-light leading-[1] tracking-[-0.045em] text-ink md:mt-4 md:leading-[0.98]">
                 A tool for the search,{" "}
@@ -250,9 +252,9 @@ export default function AboutPage() {
               <Link href="/projects" className="bracket-btn mt-8 px-6 py-3.5 text-sm">
                 Browse the collection <ArrowRight className="ml-2 size-4" aria-hidden="true" />
               </Link>
-            </div>
+            </Reveal>
 
-            <div className="lg:col-span-7">
+            <Reveal className="lg:col-span-7" delay={120}>
               <div className="relative overflow-hidden rounded-[1.5rem] bg-[#dfe7ee]">
                 <div className="relative aspect-[4/3] md:aspect-[16/11]">
                   <Image
@@ -281,13 +283,14 @@ export default function AboutPage() {
                   </Link>
                 </div>
               </div>
-            </div>
+            </Reveal>
           </div>
 
           <div className="mt-14 grid border-t border-black/12 md:grid-cols-3">
-            {principles.map((item) => (
-              <div
+            {principles.map((item, index) => (
+              <Reveal
                 key={item.n}
+                delay={index * 100}
                 className="border-b border-black/12 py-8 md:border-b-0 md:border-r md:px-8 md:first:pl-0 md:last:border-r-0 md:last:pr-0"
               >
                 <p className="theme-kicker text-stone">{item.n}</p>
@@ -297,7 +300,7 @@ export default function AboutPage() {
                 <p className="mt-3 font-jost text-[0.98rem] leading-relaxed text-ink/65">
                   {item.text}
                 </p>
-              </div>
+              </Reveal>
             ))}
           </div>
         </div>
@@ -306,7 +309,7 @@ export default function AboutPage() {
       {/* Limits */}
       <section id="limits" className="scroll-mt-20 border-b border-black/10 md:scroll-mt-24">
         <div className="shell grid gap-8 py-14 md:py-24 lg:grid-cols-12 lg:gap-10">
-          <div className="lg:col-span-4">
+          <Reveal className="lg:col-span-4">
             <div className="lg:sticky lg:top-28">
               <p className="theme-kicker text-stone">Straight answers</p>
               <h2 className="mt-3 font-jost text-[clamp(2rem,8.8vw,4rem)] font-light leading-[0.98] tracking-[-0.05em] text-ink md:mt-4 md:leading-[0.95]">
@@ -316,12 +319,13 @@ export default function AboutPage() {
                 A useful property site earns trust by being clear about its limits. These are ours.
               </p>
             </div>
-          </div>
+          </Reveal>
           <div className="lg:col-span-8">
             <div className="border-t border-black/12">
               {limits.map(([title, text], index) => (
-                <div
+                <Reveal
                   key={title}
+                  delay={index * 70}
                   className="grid grid-cols-[2.75rem_1fr] gap-4 border-b border-black/12 py-5 md:grid-cols-[3.5rem_1fr] md:gap-6 md:py-7"
                 >
                   <span className="font-jost text-xs tracking-[0.22em] text-stone md:pt-1.5">
@@ -335,7 +339,7 @@ export default function AboutPage() {
                       {text}
                     </p>
                   </div>
-                </div>
+                </Reveal>
               ))}
             </div>
           </div>
@@ -344,7 +348,7 @@ export default function AboutPage() {
 
       {/* Contact */}
       <section id="contact" className="scroll-mt-20 md:scroll-mt-24">
-        <div className="shell py-16 text-center md:py-28">
+        <Reveal className="shell py-16 text-center md:py-28">
           <p className="theme-kicker text-stone">Your next address</p>
           <h2 className="mx-auto mt-4 max-w-4xl font-jost text-[clamp(2.15rem,9.6vw,5.6rem)] font-[300] leading-[0.98] tracking-[-0.05em] text-ink md:mt-5 md:leading-[0.94]">
             Let&apos;s read your skyline{" "}
@@ -394,7 +398,7 @@ export default function AboutPage() {
             Contact details are as published on kdsure.com. KD Sure is a property advisory
             platform; project names, images and claims belong to their respective developers.
           </p>
-        </div>
+        </Reveal>
       </section>
     </div>
   );

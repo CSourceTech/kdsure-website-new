@@ -203,20 +203,6 @@ function Tower({
   const group = useRef<THREE.Group>(null);
   const haloMat = useRef<THREE.MeshBasicMaterial>(null);
 
-  useFrame((_, delta) => {
-    const g = group.current;
-    if (!g) return;
-    const k = 1 - Math.exp(-delta * 5.2);
-    const goalY = hovered ? 0.5 : 0;
-    const goalS = hovered ? 1.022 : 1;
-    g.position.y += (goalY - g.position.y) * k;
-    const s = g.scale.x + (goalS - g.scale.x) * k;
-    g.scale.set(s, 1 + (goalS - 1) * 0.6, s);
-    if (haloMat.current) {
-      haloMat.current.opacity += ((hovered ? 0.75 : 0) - haloMat.current.opacity) * k;
-    }
-  });
-
   // Real project photography mapped onto the tower, all graded to the same
   // champagne-and-sky palette with one shared floor rhythm.
   const materials = useMemo(
@@ -234,13 +220,25 @@ function Tower({
 
   useEffect(() => () => disposeFacadeMaterials(materials), [materials]);
 
-  useEffect(() => {
+  useFrame((_, delta) => {
+    const g = group.current;
+    if (!g) return;
+    const k = 1 - Math.exp(-delta * 5.2);
+    const goalY = hovered ? 0.5 : 0;
+    const goalS = hovered ? 1.022 : 1;
+    g.position.y += (goalY - g.position.y) * k;
+    const s = g.scale.x + (goalS - g.scale.x) * k;
+    g.scale.set(s, 1 + (goalS - 1) * 0.6, s);
+    if (haloMat.current) {
+      haloMat.current.opacity += ((hovered ? 0.75 : 0) - haloMat.current.opacity) * k;
+    }
+    // Smooth glow rather than an abrupt snap when hovering a tower.
     materials.forEach((material) => {
       if (material instanceof THREE.MeshStandardMaterial) {
-        material.emissiveIntensity = hovered ? 0.36 : 0.12;
+        material.emissiveIntensity += ((hovered ? 0.36 : 0.12) - material.emissiveIntensity) * k;
       }
     });
-  }, [hovered, materials]);
+  });
 
   const body = useMemo(
     () => (

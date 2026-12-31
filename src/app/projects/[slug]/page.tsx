@@ -19,6 +19,7 @@ import {
   Sparkles,
 } from "lucide-react";
 import { ThemeHeader } from "@/components/immersive/theme-header";
+import { Reveal } from "@/components/reveal";
 import { CloudTower } from "@/components/immersive/cloud-tower";
 import { TowerShowroom } from "@/components/immersive/tower-showroom";
 import { getProject, projects } from "@/data/projects";
@@ -213,13 +214,13 @@ export default async function ProjectPage({ params }: Props) {
               ["Sizes", project.publishedArea],
               ["Configurations", project.publishedConfig],
               ["Possession (published)", project.publishedPossession],
-            ].map(([label, value]) => (
-              <div key={label}>
+            ].map(([label, value], index) => (
+              <Reveal key={label} delay={index * 70}>
                 <p className="theme-kicker text-[0.62rem] text-stone">{label}</p>
                 <p className="mt-3 font-jost text-2xl font-light leading-tight tracking-[-0.03em] text-ink md:text-[2rem]">
                   {value}
                 </p>
-              </div>
+              </Reveal>
             ))}
           </div>
           <div className="flex flex-wrap items-center justify-between gap-2 py-5 font-jost text-[0.74rem] text-stone">
@@ -235,7 +236,7 @@ export default async function ProjectPage({ params }: Props) {
       {/* Interactive showroom */}
       <section className="bg-[#f4f2ee] pb-14 md:pb-24">
         <div className="shell">
-          <div className="mb-8 grid gap-5 md:grid-cols-12 md:items-end">
+          <Reveal className="mb-8 grid gap-5 md:grid-cols-12 md:items-end">
             <div className="md:col-span-8">
               <p className="theme-kicker text-stone">Step inside · Interactive</p>
               <h2 className="mt-4 font-jost text-4xl font-light leading-[1.02] tracking-[-0.04em] text-ink md:text-5xl">
@@ -247,16 +248,18 @@ export default async function ProjectPage({ params }: Props) {
               tour, floor plan and gallery. Every floor, plate and interior here is a concept
               demonstration — not this project&apos;s sanctioned plans or live inventory.
             </p>
-          </div>
+          </Reveal>
 
-          <TowerShowroom project={project} floors={floors} />
+          <Reveal delay={100}>
+            <TowerShowroom project={project} floors={floors} />
+          </Reveal>
         </div>
       </section>
 
       {/* Editorial: the residence + gallery + sticky enquiry */}
       <section className="border-t border-black/5 bg-[#fbfaf8] py-14 md:py-24">
         <div className="shell grid gap-12 lg:grid-cols-12 lg:gap-10">
-          <div className="lg:col-span-8">
+          <Reveal className="lg:col-span-8">
             <p className="theme-kicker text-stone">The residence</p>
             <h2 className="mt-4 max-w-2xl font-jost text-4xl font-light leading-[1.02] tracking-[-0.04em] text-ink md:text-[3.4rem]">
               A considered <span className="serif-accent">address</span> in {project.sector}.
@@ -346,7 +349,7 @@ export default async function ProjectPage({ params }: Props) {
                 </p>
               </div>
             ) : null}
-          </div>
+          </Reveal>
 
           {/* Sticky enquiry */}
           <aside id="enquire" className="scroll-mt-28 lg:col-span-4">
@@ -445,7 +448,7 @@ export default async function ProjectPage({ params }: Props) {
       {/* Location */}
       <section className="bg-[#fbfaf8] pb-14 md:pb-24">
         <div className="shell">
-          <div className="relative overflow-hidden rounded-[1.75rem] bg-[linear-gradient(135deg,#cbddea_0%,#e6edf1_46%,#f7efe2_100%)] p-7 md:p-12">
+          <Reveal className="relative overflow-hidden rounded-[1.75rem] bg-[linear-gradient(135deg,#cbddea_0%,#e6edf1_46%,#f7efe2_100%)] p-7 md:p-12">
             <div className="cloud-bank soft -right-16 -top-24 h-72 w-[28rem] opacity-80" />
             <div className="cloud-bank peach -bottom-28 left-1/3 h-64 w-[26rem] opacity-70" />
             <div className="relative grid gap-8 md:grid-cols-12 md:items-end">
@@ -482,14 +485,14 @@ export default async function ProjectPage({ params }: Props) {
                 </Link>
               </div>
             </div>
-          </div>
+          </Reveal>
         </div>
       </section>
 
       {/* Related */}
       <section className="bg-[#efebe3] py-14 md:py-24">
         <div className="shell">
-          <div className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
+          <Reveal className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
             <div>
               <p className="theme-kicker text-stone">Keep exploring</p>
               <h2 className="mt-4 font-jost text-4xl font-light leading-[1.02] tracking-[-0.04em] text-ink md:text-5xl">
@@ -502,10 +505,11 @@ export default async function ProjectPage({ params }: Props) {
             >
               See all residences <ArrowUpRight className="size-4" aria-hidden="true" />
             </Link>
-          </div>
+          </Reveal>
           <div className="mt-9 grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
-            {related.map((item) => (
-              <Link key={item.slug} href={`/projects/${item.slug}`} className="group block">
+            {related.map((item, index) => (
+              <Reveal key={item.slug} delay={Math.min(index, 5) * 80}>
+                <Link href={`/projects/${item.slug}`} className="group block">
                 <div className="relative aspect-[4/3] overflow-hidden rounded-[1.1rem] bg-[#dfe7ee]">
                   <Image
                     src={item.images[0]}
@@ -536,7 +540,8 @@ export default async function ProjectPage({ params }: Props) {
                     <p className="mt-1 text-xs text-stone">{item.publishedArea}</p>
                   </div>
                 </div>
-              </Link>
+                </Link>
+              </Reveal>
             ))}
           </div>
         </div>
